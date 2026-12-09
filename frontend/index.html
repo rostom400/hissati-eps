@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حِصّتي | Hissati - المنصة السحابية لأستاذ التربية البدنية والرياضية</title>
+  <style>
+    :root {
+      --bg-main: #06131a;
+      --bg-sidebar: rgba(8, 22, 33, 0.86);
+      --bg-card: rgba(15, 34, 48, 0.78);
+      --bg-input: rgba(9, 23, 35, 0.88);
+      --border: rgba(56, 189, 248, 0.22);
+      --text: #f8fafc;
+      --muted: #a5b4fc;
+      --red: #e11d48;
+      --blue: #38bdf8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --purple: #8b5cf6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Tahoma, sans-serif; }
+
+    body {
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 18% 20%, rgba(16, 185, 129, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 82% 78%, rgba(225, 29, 72, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(2, 132, 199, 0.14) 0%, transparent 65%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800' viewBox='0 0 1200 800'%3E%3Cg fill='none' stroke='%2338bdf8' stroke-opacity='0.11' stroke-width='2'%3E%3Crect x='80' y='80' width='1040' height='640' rx='220'/%3E%3Crect x='115' y='115' width='970' height='570' rx='190'/%3E%3Crect x='150' y='150' width='900' height='500' rx='160'/%3E%3Crect x='185' y='185' width='830' height='430' rx='130'/%3E%3Cline x1='600' y1='185' x2='600' y2='615' stroke='%2310b981' stroke-opacity='0.16' stroke-width='2.5'/%3E%3Ccircle cx='600' cy='400' r='85' stroke='%2310b981' stroke-opacity='0.16' stroke-width='2.5'/%3E%3Ccircle cx='600' cy='400' r='6' fill='%2310b981' fill-opacity='0.25'/%3E%3Cpath d='M 185 270 A 130 130 0 0 1 185 530' stroke='%23f59e0b' stroke-opacity='0.14' stroke-dasharray='8 8'/%3E%3Cpath d='M 1015 270 A 130 130 0 0 0 1015 530' stroke='%23f59e0b' stroke-opacity='0.14' stroke-dasharray='8 8'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover, cover, cover, cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      overflow: hidden;
+      transition: background 0.4s ease;
+    }
+
+    body.theme-pitch {
+      background-color: #051a12;
+      background-image:
+        radial-gradient(circle at 25% 25%, rgba(16, 185, 129, 0.28) 0%, transparent 50%),
+        radial-gradient(circle at 80% 75%, rgba(56, 189, 248, 0.16) 0%, transparent 45%),
+        repeating-linear-gradient(90deg, rgba(16, 185, 129, 0.04) 0px, rgba(16, 185, 129, 0.04) 60px, transparent 60px, transparent 120px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800' viewBox='0 0 1200 800'%3E%3Cg fill='none' stroke='%2310b981' stroke-opacity='0.18' stroke-width='2.5'%3E%3Crect x='90' y='70' width='1020' height='660' rx='18'/%3E%3Cline x1='600' y1='70' x2='600' y2='730'/%3E%3Ccircle cx='600' cy='400' r='95'/%3E%3Crect x='90' y='240' width='140' height='320'/%3E%3Crect x='970' y='240' width='140' height='320'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    body.theme-photo {
+      background-color: #09131f;
+      background-image:
+        linear-gradient(135deg, rgba(6, 18, 30, 0.84), rgba(10, 28, 36, 0.80)),
+        url("https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .sidebar {
+      width: 265px;
+      background: var(--bg-sidebar);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-inline-end: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 13px;
+      flex-shrink: 0;
+      box-shadow: 0 0 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 6px 8px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #0284c7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    }
+
+    .brand-text h1 { font-size: 18px; font-weight: 800; letter-spacing: 0.3px; }
+    .brand-text span { font-size: 11px; color: #34d399; font-weight: 600; display: block; }
+
+    .nav-list { list-style: none; margin-top: 15px; display: flex; flex-direction: column; gap: 7px; }
+    .nav-item {
+      padding: 11px 13px;
+      border-radius: 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: #cbd5e1;
+      transition: all 0.22s ease;
+    }
+    .nav-item:hover { background: rgba(56, 189, 248, 0.12); color: #fff; transform: translateX(-2px); }
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.28), rgba(2, 132, 199, 0.12));
+      color: #fff;
+      border-inline-start: 4px solid #10b981;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .server-status {
+      background: rgba(6, 18, 28, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+
+    .main-area { flex: 1; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+
+    .topbar {
+      padding: 13px 22px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(8, 22, 33, 0.78);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .topbar-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .topbar-title h2 { font-size: 18px; font-weight: 800; }
+    .badge {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .pill-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 34, 48, 0.85);
+      color: #fff;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .pill-btn:hover { border-color: #34d399; background: rgba(16, 185, 129, 0.2); }
+    .pill-btn.primary { background: var(--red); border-color: var(--red); }
+
+    .section-view { display: none; flex: 1; flex-direction: column; overflow: hidden; }
+    .section-view.active { display: flex; }
+
+    .scroll-area { flex: 1; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px; }
+    .card-box {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+    .card-box h3 { font-size: 16.5px; color: #38bdf8; margin-bottom: 6px; }
+    .form-hint { font-size: 12.5px; color: #cbd5e1; margin-bottom: 12px; line-height: 1.5; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 11px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group label { font-size: 12px; color: #93c5fd; font-weight: 600; }
+    .form-group input, .form-group select, .form-group textarea {
+      background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px;
+      padding: 9px 11px; color: #fff; font-size: 13px; outline: none; transition: 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #10b981; background: rgba(12, 32, 48, 0.95); }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; align-items: center; }
+    .act-btn { padding: 9px 16px; border-radius: 10px; border: none; font-size: 13px; font-weight: 700; cursor: pointer; color: #fff; transition: 0.2s; }
+    .act-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .act-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-red { background: var(--red); } .btn-blue { background: #0284c7; } .btn-green { background: #059669; } .btn-indigo { background: #4f46e5; } .btn-slate { background: #334155; } .btn-amber { background: #d97706; }
+
+    /* لوحة التحكم */
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(2, 132, 199, 0.22));
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 18px;
+      padding: 22px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .hero-banner h3 { font-size: 20px; margin-bottom: 6px; color: #fff; }
+    .hero-banner p { color: #e2e8f0; font-size: 13.5px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+    .stat-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 16px 18px;
+    }
+    .stat-card .label { font-size: 12.5px; color: #cbd5e1; }
+    .stat-card .val { font-size: 23px; font-weight: 800; color: #38bdf8; margin-top: 6px; }
+    .shortcuts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .shortcut-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 18px;
+      cursor: pointer;
+      transition: 0.22s;
+    }
+    .shortcut-card:hover { border-color: #10b981; transform: translateY(-3px); background: rgba(16, 185, 129, 0.14); }
+    .shortcut-card h4 { font-size: 15.5px; margin-bottom: 6px; color: #fff; }
+    .shortcut-card p { font-size: 12.5px; color: #cbd5e1; line-height: 1.6; }
+
+    /* المساعد الذكي */
+    .chat-messages { flex: 1; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px; }
+    .msg-row { display: flex; flex-direction: column; max-width: 82%; }
+    .msg-row.user { align-self: flex-start; }
+    .msg-row.bot { align-self: flex-end; width: 82%; }
+    .msg-bubble { padding: 14px 18px; border-radius: 16px; line-height: 1.75; font-size: 14.5px; word-wrap: break-word; }
+    .msg-row.user .msg-bubble { background: linear-gradient(135deg, #059669, #0284c7); color: #fff; box-shadow: 0 4px 14px rgba(5, 150, 105, 0.3); }
+    .msg-row.bot .msg-bubble { background: var(--bg-card); backdrop-filter: blur(12px); border: 1px solid var(--border); }
+    .quick-prompts { padding: 6px 24px 6px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .quick-chip { background: rgba(15, 34, 48, 0.85); border: 1px solid var(--border); color: #e2e8f0; padding: 6px 13px; border-radius: 999px; font-size: 12px; cursor: pointer; transition: 0.2s; }
+    .quick-chip:hover { border-color: #10b981; background: rgba(16, 185, 129, 0.2); color: #fff; }
+    .chat-input-bar { padding: 12px 24px 16px; background: var(--bg-sidebar); backdrop-filter: blur(12px); border-top: 1px solid var(--border); display: flex; gap: 10px; }
+    .chat-input-bar textarea { flex: 1; background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; padding: 11px 14px; color: #fff; font-size: 14px; resize: none; height: 46px; outline: none; }
+    .send-btn { background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none; border-radius: 12px; padding: 0 24px; height: 46px; font-weight: 700; cursor: pointer; }
+
+    /* تخطيط الدروس */
+    .lesson-sheet { background: rgba(9, 22, 34, 0.9); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 16px; padding: 18px; display: none; }
+    .lesson-sheet.visible { display: block; }
+    .format-switcher { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; background: var(--bg-card); padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .style-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .style-tab { padding: 9px 16px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-input); color: #cbd5e1; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+    .style-tab.active { background: linear-gradient(135deg, #059669, #0284c7); color: #fff; border-color: #34d399; }
+    .sheet-banner { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+    .sheet-banner h4 { text-align: center; font-size: 16px; color: var(--blue); margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 7px; font-size: 13px; }
+    .meta-grid span { color: #93c5fd; font-weight: 600; }
+    .comp-box { margin-top: 10px; padding: 10px 12px; background: rgba(16, 185, 129, 0.12); border-inline-start: 3px solid #10b981; border-radius: 8px; font-size: 13px; line-height: 1.65; }
+    .data-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    .data-table th, .data-table td { border: 1px solid var(--border); padding: 9px 11px; vertical-align: middle; line-height: 1.6; }
+    .data-table th { background: rgba(6, 18, 28, 0.92); color: #34d399; text-align: start; }
+    .del-row-btn { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 6px; padding: 4px 9px; cursor: pointer; font-size: 12px; }
+    .safety-box { margin-top: 12px; padding: 10px 12px; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 9px; font-size: 13px; color: #fde68a; }
+
+    /* الإنفوجرافيك */
+    .info-poster { background: linear-gradient(180deg, #f0f9ff 0%, #e2e8f0 100%); color: #0f172a; border-radius: 16px; padding: 18px; border: 3px solid #059669; }
+    .info-header { background: linear-gradient(135deg, #065f46, #0284c7); color: #fff; text-align: center; padding: 16px 20px; border-radius: 22px; margin-bottom: 14px; }
+    .info-header h3 { font-size: 21px; font-weight: 800; margin-bottom: 8px; color: #fff; }
+    .info-subtitle { display: inline-block; background: linear-gradient(90deg, #facc15, #eab308); color: #0f172a; font-weight: 800; font-size: 16px; padding: 5px 24px; border-radius: 999px; }
+    .info-meta-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .info-meta-card { background: #fff; border: 2px solid #93c5fd; border-radius: 12px; overflow: hidden; text-align: center; }
+    .info-meta-card .m-head { background: #0f766e; color: #fff; font-weight: 700; font-size: 13px; padding: 6px 8px; }
+    .info-meta-card .m-body { padding: 10px; font-size: 13px; font-weight: 600; color: #1e293b; line-height: 1.5; }
+    .info-meta-card ul { list-style: none; text-align: start; font-size: 12px; }
+    .info-meta-card li::before { content: "✔ "; color: #16a34a; font-weight: bold; }
+    .info-phases-grid { display: grid; grid-template-columns: 1fr 2.2fr 1fr; gap: 12px; margin-bottom: 14px; }
+    @media (max-width: 1050px) { .info-phases-grid { grid-template-columns: 1fr; } }
+    .phase-col { background: #fff; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; border: 2px solid #cbd5e1; }
+    .phase-col.orange { border-color: #f97316; background: #fff7ed; }
+    .phase-col.blue { border-color: #0284c7; background: #f0f9ff; }
+    .phase-col.green { border-color: #16a34a; background: #f0fdf4; }
+    .phase-head { color: #fff; text-align: center; padding: 9px 10px; font-weight: 800; font-size: 14.5px; }
+    .phase-col.orange .phase-head { background: linear-gradient(90deg, #ea580c, #f97316); }
+    .phase-col.blue .phase-head { background: linear-gradient(90deg, #1e3a8a, #0284c7); }
+    .phase-col.green .phase-head { background: linear-gradient(90deg, #15803d, #22c55e); }
+    .phase-body { padding: 11px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; font-size: 12.5px; line-height: 1.55; }
+    .phase-body ul { list-style: none; }
+    .phase-body li::before { content: "✔ "; color: #16a34a; font-weight: bold; }
+    .phase-img { width: 100%; height: 145px; object-fit: cover; border-radius: 9px; border: 1px solid #94a3b8; }
+    .main-sub-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; padding: 10px; flex: 1; }
+    @media (max-width: 780px) { .main-sub-grid { grid-template-columns: 1fr; } }
+    .sub-box { background: #fff; border: 1px solid #bae6fd; border-radius: 10px; padding: 8px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; font-size: 12px; }
+    .sub-box h5 { text-align: center; color: #1e3a8a; font-size: 13px; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; }
+    .drill-mini { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 5px; text-align: center; }
+    .drill-mini span { display: block; font-weight: 700; font-size: 11.5px; color: #0f172a; margin-bottom: 4px; }
+    .drill-mini img { width: 100%; height: 74px; object-fit: cover; border-radius: 6px; }
+    .info-bottom-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 11px; }
+    .bot-card { border-radius: 12px; padding: 11px 13px; font-size: 12.5px; line-height: 1.55; border: 2px solid; }
+    .bot-card h5 { font-size: 14.5px; margin-bottom: 6px; text-align: center; }
+    .bot-card ul { list-style: none; }
+    .bot-card li::before { content: "✔ "; color: #15803d; font-weight: bold; }
+    .bot-card.pink { background: #fdf2f8; border-color: #f472b6; color: #831843; }
+    .bot-card.mint { background: #ecfdf5; border-color: #34d399; color: #064e3b; }
+    .bot-card.purple { background: #f5f3ff; border-color: #a78bfa; color: #4c1d95; }
+    .bot-card.slogan { background: linear-gradient(135deg, #065f46, #0f172a); border-color: #facc15; color: #facc15; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 16px; font-weight: 800; }
+
+    .saved-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .saved-chip { background: var(--bg-input); border: 1px solid var(--border); padding: 7px 12px; border-radius: 9px; font-size: 12.5px; display: inline-flex; align-items: center; gap: 9px; cursor: pointer; transition: 0.2s; }
+    .saved-chip:hover { border-color: #10b981; }
+
+    /* الأكاديمية */
+    .academy-toolbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .academy-pills { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .cat-pill { padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-input); color: #cbd5e1; font-size: 12.5px; cursor: pointer; }
+    .cat-pill.active { background: #10b981; color: #041e16; font-weight: 700; border-color: #10b981; }
+    .academy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+    .acad-card { background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; padding: 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .acad-cat { display: inline-block; background: rgba(16, 185, 129, 0.18); color: #6ee7b7; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; margin-bottom: 6px; }
+    .acad-card h4 { font-size: 15px; color: #fff; margin-bottom: 6px; }
+    .acad-content { font-size: 13px; color: #e2e8f0; line-height: 1.8; white-space: pre-line; background: rgba(6, 18, 28, 0.72); padding: 11px 13px; border-radius: 8px; border-inline-start: 3px solid var(--green); }
+
+    /* التقويم */
+    .live-preview-bar { margin-top: 12px; padding: 11px 14px; border-radius: 10px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; font-size: 13.5px; }
+    .print-only-header { display: none; }
+
+    @media print {
+      body { background: #fff !important; color: #000 !important; height: auto !important; overflow: visible !important; }
+      .sidebar, .topbar, .lesson-form-card, .format-switcher, .archive-card, .no-print, .eval-form-card, .eval-stats-grid, #authModal { display: none !important; }
+      .main-area, .section-view, .scroll-area, .card-box { overflow: visible !important; height: auto !important; padding: 0 !important; background: #fff !important; border: none !important; box-shadow: none !important; }
+      .lesson-sheet { display: block !important; background: #fff !important; border: none !important; padding: 0 !important; }
+      #formatOfficialView .sheet-banner, #formatOfficialView .comp-box, #formatOfficialView .safety-box { background: #fff !important; color: #000 !important; border: 1px solid #000 !important; }
+      #formatOfficialView th, #formatOfficialView td, #evalReportCard th, #evalReportCard td { border: 1px solid #000 !important; color: #000 !important; background: #fff !important; }
+      .print-only-header { display: block !important; text-align: center; margin-bottom: 14px; border-bottom: 2px solid #000; padding-bottom: 8px; color: #000 !important; }
+      .info-poster { box-shadow: none !important; border: 2px solid #059669 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- نافذة تسجيل الدخول وإنشاء حساب للأساتذة -->
+  <div id="authModal" style="position:fixed; inset:0; background:rgba(4,12,20,0.92); backdrop-filter:blur(10px); z-index:9999; display:none; align-items:center; justify-content:center; padding:16px;">
+    <div style="width:100%; max-width:420px; background:rgba(15,34,48,0.96); border:1px solid rgba(56,189,248,0.35); border-radius:16px; padding:22px; box-shadow:0 16px 40px rgba(0,0,0,0.5);">
+      <h3 id="authTitle" style="color:#38bdf8; font-size:18px; margin-bottom:6px; text-align:center;">🔐 دخول الأستاذ إلى منصة «حِصّتي»</h3>
+      <p style="font-size:12.5px; color:#cbd5e1; text-align:center; margin-bottom:14px;">كل أستاذ يملك حسابه الخاص ومذكراته وتلاميذه وتحليلاته المعزولة.</p>
+
+      <div id="authRegisterFields" style="display:none; margin-bottom:10px;">
+        <div class="form-group" style="margin-bottom:9px;">
+          <label>الاسم الكامل للأستاذ(ة)</label>
+          <input type="text" id="authFullName" placeholder="مثال: أستاذ التربية البدنية" />
+        </div>
+        <div class="form-group">
+          <label>المؤسسة التربوية</label>
+          <input type="text" id="authSchoolName" placeholder="مثال: متوسطة الشهيد" />
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom:9px;">
+        <label>البريد الإلكتروني</label>
+        <input type="email" id="authEmail" value="rostom@hissati.dz" placeholder="teacher@hissati.dz" />
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>كلمة المرور</label>
+        <input type="password" id="authPassword" value="123456" placeholder="••••••••" />
+      </div>
+
+      <div id="authError" style="color:#fca5a5; font-size:12.5px; margin-bottom:10px; min-height:18px;"></div>
+
+      <button type="button" class="act-btn btn-green" id="authSubmitBtn" style="width:100%; padding:10px;">دخول</button>
+      <div style="margin-top:10px; text-align:center;">
+        <button type="button" id="authSwitchModeBtn" style="background:none; border:none; color:#38bdf8; font-size:12.5px; cursor:pointer; text-decoration:underline;">ليس لديك حساب؟ أنشئ حساب أستاذ جديد</button>
+      </div>
+    </div>
+  </div>
+
+  <aside class="sidebar">
+    <div>
+      <div class="brand">
+        <div class="brand-icon">🏃‍♂️</div>
+        <div class="brand-text">
+          <h1 id="brandTitle">حِصّتي</h1>
+          <span>Hissati • التربية البدنية والرياضية</span>
+        </div>
+      </div>
+      <ul class="nav-list">
+        <li class="nav-item" data-target="dashboard">📊 <span data-i18n="nav_dashboard">لوحة التحكم الرئيسية</span></li>
+        <li class="nav-item active" data-target="ai">🤖 <span data-i18n="nav_ai">المساعد الذكي (AI)</span></li>
+        <li class="nav-item" data-target="lessons">📋 <span data-i18n="nav_lessons">تخطيط الدروس</span></li>
+        <li class="nav-item" data-target="academy">🎓 <span data-i18n="nav_academy">أكاديمية الأستاذ</span></li>
+        <li class="nav-item" data-target="tracking">📈 <span data-i18n="nav_tracking">التقويم والمتابعة</span></li>
+        <li class="nav-item" data-target="video_lab">🎥 <span data-i18n="nav_lab">مختبر تحليل الفيديو</span></li>
+      </ul>
+    </div>
+    <div class="server-status">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">الخادم نشط (Multi-Teacher Ready)</span>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <div class="topbar-title">
+        <h2 id="pageTitle">المساعد الذكي (AI)</h2>
+        <span class="badge" id="pageBadge">الطور المتوسط - التربية البدنية والرياضية</span>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <button class="pill-btn" id="teacherAccountBtn" onclick="openAuthModal()">👤 حساب الأستاذ</button>
+        <button class="pill-btn" id="themeToggleBtn" title="تغيير خلفية الميدان الرياضي">🏟️ خلفية: المضمار</button>
+        <button class="pill-btn primary" id="newChatBtn">✨ مسح المحادثة</button>
+        <button class="pill-btn" id="langToggleBtn">🌐 Français</button>
+      </div>
+    </header>
+
+    <!-- 1. المساعد الذكي -->
+    <section class="section-view active" id="view-ai">
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg-row bot">
+          <div class="msg-bubble" id="welcomeBubble">مرحبا بيكم في ميدان «حِصّتي»، كيف يمكن المساعدة😀 :</div>
+        </div>
+      </div>
+      <div class="quick-prompts">
+        <button class="quick-chip" data-prompt="أنشئ صورة احترافية لتلاميذ في حصة الوثب الطويل أثناء لحظة الارتقاء">🎨 إنشاء صورة احترافية</button>
+        <button class="quick-chip" data-prompt="أنشئ فيديو تعليمي يشرح مراحل التمرير والاستقبال في كرة اليد">🎬 إنتاج فيديو تعليمي</button>
+        <button class="quick-chip" data-prompt="اقترح وضعية تعلمية لتصحيح خطأ الارتقاء بالقدمين معاً في الوثب الطويل للسنة الثانية متوسط">📋 استشارة بيداغوجية</button>
+      </div>
+      <form class="chat-input-bar" id="chatForm">
+        <textarea id="chatInput" placeholder="اكتب سؤالك أو اطلب إنشاء صورة أو فيديو هنا بالعربية أو الفرنسية..."></textarea>
+        <button type="submit" class="send-btn" id="sendBtn">إرسال</button>
+      </form>
+    </section>
+
+    <!-- 2. لوحة التحكم -->
+    <section class="section-view" id="view-dashboard">
+      <div class="scroll-area">
+        <div class="hero-banner">
+          <div>
+            <h3 id="dashWelcomeTitle">🏅 مرحباً بك في منصة «حِصّتي»</h3>
+            <p>منصتك البيداغوجية والعلمية المتكاملة للتربية البدنية والرياضية — حساب مستقل وقاعدة بيانات دائمة.</p>
+          </div>
+          <button type="button" class="act-btn btn-green" onclick="switchTab('lessons')">➕ تحضير مذكرة جديدة</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><div class="label">📚 المذكرات المحفوظة</div><div class="val" id="dashSavedCount">0</div></div>
+          <div class="stat-card"><div class="label">📈 سجلات التقويم</div><div class="val" id="dashEvalCount" style="color:var(--green);">0</div></div>
+          <div class="stat-card"><div class="label">🎓 بطاقات الأكاديمية</div><div class="val" id="dashAcademyCount" style="color:var(--amber);">0</div></div>
+          <div class="stat-card"><div class="label">🤖 محرك الذكاء الاصطناعي</div><div class="val" id="dashModelName" style="font-size:17px;">Hybrid AI</div></div>
+        </div>
+
+        <div class="shortcuts-grid">
+          <div class="shortcut-card" onclick="switchTab('lessons')"><h4>📋 تخطيط الدروس</h4><p>توليد المذكرة المصوّرة والإدارية وحفظها في قاعدة البيانات.</p></div>
+          <div class="shortcut-card" onclick="switchTab('academy')"><h4>🎓 أكاديمية الأستاذ (AI)</h4><p>اسأل الذكاء الاصطناعي عن قوانين الألعاب وعلوم الرياضة.</p></div>
+          <div class="shortcut-card" onclick="switchTab('tracking')"><h4>📈 التقويم الفصلي والسنوي</h4><p>إدراج نقاط التقويم والفرض والامتحان وحساب المعدل الفصلي والسنوي.</p></div>
+          <div class="shortcut-card" onclick="switchTab('video_lab')"><h4>🎥 مختبر تحليل الفيديو (AI)</h4><p>قياس زوايا المفاصل وحفظ التحليلات الحركية في قاعدة البيانات.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. تخطيط الدروس -->
+    <section class="section-view" id="view-lessons">
+      <div class="scroll-area">
+        <div class="card-box lesson-form-card">
+          <h3>📋 مولّد المذكرات البيداغوجية (تحكم حر + حفظ دائم)</h3>
+          <div class="form-grid">
+            <div class="form-group"><label>المؤسسة التربوية</label><input type="text" id="lpSchool" value="متوسطة الشهيد" /></div>
+            <div class="form-group"><label>الأستاذ(ة)</label><input type="text" id="lpTeacher" value="أستاذ التربية البدنية" /></div>
+            <div class="form-group"><label>المستوى</label><input type="text" id="lpLevel" value="تلاميذ السنة الثانية متوسط" /></div>
+            <div class="form-group"><label>الفوج ورقم المذكرة</label><input type="text" id="lpClassGroup" value="2م1 — مذكرة رقم 01" /></div>
+            <div class="form-group"><label>الميدان التعلمي</label><input type="text" id="lpDomain" value="الميدان الجماعي (الألعاب الجماعية)" /></div>
+            <div class="form-group"><label>النشاط الرياضي</label><input type="text" id="lpActivity" value="كرة اليد" /></div>
+            <div class="form-group"><label>موضوع الحصة</label><input type="text" id="lpSessionType" value="تحسين مهارة الاستقبال والتمرير" /></div>
+            <div class="form-group"><label>مدة الحصة</label><input type="text" id="lpDuration" value="45 دقيقة" /></div>
+          </div>
+          <div class="form-grid" style="margin-top: 10px;">
+            <div class="form-group"><label>المكان</label><input type="text" id="lpLocation" value="ملعب كرة اليد أو القاعة الرياضية" /></div>
+            <div class="form-group"><label>الوسائل البيداغوجية</label><input type="text" id="lpEquipment" value="كرات يد، أقماع، شواخص، مرمى كرة اليد، صافرة" /></div>
+            <div class="form-group"><label>الهدف الإجرائي</label><input type="text" id="lpObjective" placeholder="اكتب الهدف أو اتركه ليُقترح تلقائيًا..." /></div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="act-btn btn-green" id="generateLessonBtn">⚡ توليد المذكرة البيداغوجية</button>
+            <span id="lessonLoader" style="font-size: 13px; color: var(--blue); display: none;">⏳ جاري بناء المذكرة...</span>
+          </div>
+        </div>
+
+        <div class="lesson-sheet" id="lessonSheet">
+          <div class="format-switcher">
+            <div class="style-tabs">
+              <button type="button" class="style-tab active" id="tabInfographicBtn" onclick="setLessonFormat('infographic')">🎨 المذكرة البصرية المصوّرة (إنفوجرافيك)</button>
+              <button type="button" class="style-tab" id="tabOfficialBtn" onclick="setLessonFormat('official')">📋 المذكرة الإدارية الرسمية (جدول)</button>
+            </div>
+            <div style="display:flex; gap:7px; flex-wrap:wrap;">
+              <button type="button" class="act-btn btn-blue" onclick="window.print()">🖨️ طباعة / PDF</button>
+              <button type="button" class="act-btn btn-indigo" id="exportWordBtn">📄 تحميل Word</button>
+              <button type="button" class="act-btn btn-green" id="saveLessonBtn">💾 حفظ دائم</button>
+              <button type="button" class="act-btn btn-slate" id="copyLessonBtn">📋 نسخ</button>
+            </div>
+          </div>
+          <div id="formatInfographicView"></div>
+          <div id="formatOfficialView" style="display:none;">
+            <div class="sheet-banner">
+              <h4 contenteditable="true">الجمهورية الجزائرية الديمقراطية الشعبية — مذكرة بيداغوجية في التربية البدنية والرياضية</h4>
+              <div class="meta-grid" id="offMetaGrid"></div>
+              <div class="comp-box" id="offCompBox" contenteditable="true"></div>
+            </div>
+            <div style="margin-bottom:8px;" class="no-print">
+              <button type="button" class="act-btn btn-slate" id="addPhaseBtn">➕ إضافة مرحلة للجدول</button>
+            </div>
+            <table class="data-table">
+              <thead><tr><th>المراحل والمدة</th><th>محتوى الإنجاز</th><th>التنظيم الميداني</th><th>مؤشرات النجاح</th><th class="no-print">حذف</th></tr></thead>
+              <tbody id="offTableBody"></tbody>
+            </table>
+            <div class="safety-box" id="offSafetyBox" contenteditable="true"></div>
+          </div>
+        </div>
+
+        <div class="card-box archive-card">
+          <h3>📂 أرشيف المذكرات المحفوظة</h3>
+          <div class="saved-list" id="savedLessonsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. أكاديمية الأستاذ -->
+    <section class="section-view" id="view-academy">
+      <div class="scroll-area">
+        <div class="card-box">
+          <h3>🎓 أكاديمية الأستاذ — اسأل الذكاء الاصطناعي العلمي</h3>
+          <div class="form-grid" style="margin-bottom: 12px;">
+            <div class="form-group">
+              <label>المحور العلمي أو البيداغوجي</label>
+              <input type="text" id="acadNewCategory" placeholder="مثلاً: قوانين الألعاب الجماعية..." />
+            </div>
+            <div class="form-group" style="grid-column: span 2;">
+              <label>عنوان الموضوع المراد شرحه بالذكاء الاصطناعي</label>
+              <input type="text" id="acadNewTopic" placeholder="مثال: قوانين كرة القدم، حساب VMA..." />
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top:0;">
+            <button type="button" class="act-btn btn-green" id="generateAcademyBtn">🤖 اطلب إجابة الذكاء الاصطناعي واحفظها</button>
+            <span id="acadLoader" style="font-size:13px; color:var(--blue); display:none;">🧠 الذكاء الاصطناعي يصيغ الإجابة...</span>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <div class="academy-toolbar">
+            <div class="academy-pills" id="acadFilterPills"></div>
+            <input type="text" id="acadSearchInput" placeholder="🔍 ابحث في البطاقات..." style="background:var(--bg-input); border:1px solid var(--border); border-radius:999px; padding:7px 15px; color:#fff; font-size:13px; min-width:240px; outline:none;" />
+          </div>
+          <div class="academy-grid" id="academyGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. التقويم والمتابعة -->
+    <section class="section-view" id="view-tracking">
+      <div class="scroll-area">
+        <div class="stats-grid eval-stats-grid">
+          <div class="stat-card"><div class="label">🧾 سجلات التقويم</div><div class="val" id="trkTotalCount">0</div></div>
+          <div class="stat-card"><div class="label">📊 المعدل العام (/20)</div><div class="val" id="trkAvgScore" style="color:var(--green);">0.00</div></div>
+          <div class="stat-card"><div class="label">🏆 أعلى معدل</div><div class="val" id="trkMaxScore" style="color:var(--amber);">0.00</div></div>
+        </div>
+
+        <div class="card-box eval-form-card">
+          <h3>📈 إدراج نقاط التقويم والفرض والامتحان حسب الفصل</h3>
+          <form id="evalForm">
+            <div class="form-grid">
+              <div class="form-group"><label>اسم ولقب التلميذ(ة)</label><input type="text" id="evStudentName" required placeholder="مثال: بن علي آدم" /></div>
+              <div class="form-group"><label>الفوج التربوي</label><input type="text" id="evClassGroup" value="2م1" required /></div>
+              <div class="form-group">
+                <label>الفصل الدراسي</label>
+                <select id="evTerm">
+                  <option value="الفصل الأول">الفصل الأول</option>
+                  <option value="الفصل الثاني">الفصل الثاني</option>
+                  <option value="الفصل الثالث">الفصل الثالث</option>
+                </select>
+              </div>
+              <div class="form-group"><label>النشاط الرياضي</label><input type="text" id="evActivity" value="كرة اليد" required /></div>
+              <div class="form-group"><label>نقطة التقويم (/20)</label><input type="number" step="0.25" min="0" max="20" id="evEvalScore" required /></div>
+              <div class="form-group"><label>نقطة الفرض (/20)</label><input type="number" step="0.25" min="0" max="20" id="evContinuousScore" required /></div>
+              <div class="form-group"><label>نقطة الامتحان (/20)</label><input type="number" step="0.25" min="0" max="20" id="evExamScore" required /></div>
+              <div class="form-group"><label>الملاحظة البيداغوجية</label><input type="text" id="evNotes" placeholder="تُحسب تلقائيًا..." /></div>
+            </div>
+            <div class="live-preview-bar">
+              <div>🧮 <strong>المعدل الفصلي:</strong> <span id="liveAvgPreview" style="color:var(--green); font-weight:800;">0.00 / 20</span></div>
+              <div>📝 <strong>الملاحظة:</strong> <span id="liveRemarkPreview" style="color:var(--amber); font-weight:700;">أدخل النقاط...</span></div>
+            </div>
+            <div class="btn-row"><button type="submit" class="act-btn btn-green">💾 حفظ التلميذ في الكشف</button></div>
+          </form>
+        </div>
+
+        <div class="card-box" id="evalReportCard">
+          <div class="print-only-header">
+            <h2>الجمهورية الجزائرية الديمقراطية الشعبية</h2>
+            <h3 id="printEvalMainTitle">كشف نقاط ومعدلات مادة التربية البدنية والرياضية</h3>
+            <p id="printEvalSubtitle">الأستاذ(ة)</p>
+          </div>
+          <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <div class="style-tabs">
+              <button type="button" class="style-tab active" id="tabTermReportBtn" onclick="setEvalViewMode('term')">📋 الكشف الفصلي</button>
+              <button type="button" class="style-tab" id="tabAnnualReportBtn" onclick="setEvalViewMode('annual')">🎓 الكشف السنوي والمعدل السنوي</button>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <select id="filterTermSelect" style="background:var(--bg-input); border:1px solid var(--border); border-radius:9px; padding:7px 11px; color:#fff; font-size:13px;">
+                <option value="">كل الفصول</option>
+                <option value="الفصل الأول">الفصل الأول</option>
+                <option value="الفصل الثاني">الفصل الثاني</option>
+                <option value="الفصل الثالث">الفصل الثالث</option>
+              </select>
+              <input type="text" id="filterClassInput" placeholder="🔍 الفوج (2م1)..." style="background:var(--bg-input); border:1px solid var(--border); border-radius:9px; padding:7px 12px; color:#fff; font-size:13px;" />
+              <button type="button" class="act-btn btn-blue" id="printEvalPdfBtn">🖨️ PDF</button>
+              <button type="button" class="act-btn btn-indigo" id="exportEvalWordBtn">📄 Word</button>
+            </div>
+          </div>
+
+          <div id="termReportContainer" style="overflow-x:auto;">
+            <table class="data-table">
+              <thead><tr><th>الرقم</th><th>التلميذ(ة)</th><th>الفوج</th><th>الفصل</th><th>النشاط</th><th>التقويم</th><th>الفرض</th><th>الامتحان</th><th>المعدل</th><th>الملاحظة</th><th class="no-print">حذف</th></tr></thead>
+              <tbody id="evalTableBody"></tbody>
+            </table>
+          </div>
+
+          <div id="annualReportContainer" style="display:none; overflow-x:auto;">
+            <table class="data-table">
+              <thead><tr><th>الرقم</th><th>التلميذ(ة)</th><th>الفوج</th><th>الفصل 1</th><th>الفصل 2</th><th>الفصل 3</th><th>المعدل السنوي</th><th>الملاحظة السنوية</th></tr></thead>
+              <tbody id="annualTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. مختبر تحليل الفيديو الحركي -->
+    <section class="section-view" id="view-video_lab">
+      <div class="scroll-area">
+        <div class="card-box">
+          <h3>🎥 مختبر تحليل الفيديو الحركي والبيوميكانيك (AI)</h3>
+          <p class="form-hint">💡 ارفع فيديو لأداء التلميذ، أوقف الحركة، ثم <strong>انقر 3 مرات على الفيديو</strong> (الطرف الأول ← المفصل ← الطرف الثاني) لحساب الزاوية وتوليد التقرير التصحيحي.</p>
+
+          <div class="form-grid" style="margin-bottom:12px;">
+            <div class="form-group"><label>1. اختر ملف الفيديو</label><input type="file" id="vlVideoInput" accept="video/*" /></div>
+            <div class="form-group"><label>2. النشاط الرياضي</label><input type="text" id="vlActivity" value="الوثب الطويل" /></div>
+            <div class="form-group"><label>3. المفصل المقاس</label><input type="text" id="vlJointName" value="زاوية الركبة لحظة الارتقاء" /></div>
+            <div class="form-group"><label>4. ملاحظة الأستاذ (اختياري)</label><input type="text" id="vlTeacherNote" placeholder="ملاحظة ميدانية..." /></div>
+          </div>
+
+          <div style="position:relative; width:100%; max-width:860px; margin:0 auto; background:#020617; border:2px solid rgba(16, 185, 129, 0.45); border-radius:12px; overflow:hidden;">
+            <video id="vlVideo" style="width:100%; max-height:430px; display:block; background:#000;" playsinline></video>
+            <canvas id="vlCanvas" style="position:absolute; inset:0; width:100%; height:100%; cursor:crosshair;"></canvas>
+          </div>
+
+          <div class="btn-row" style="justify-content:center; margin-top:12px;">
+            <button type="button" class="act-btn btn-blue" id="vlPlayPauseBtn">▶️ تشغيل / إيقاف</button>
+            <button type="button" class="act-btn btn-slate" onclick="stepVideoFrame(-1)">⏮️ إطار سابق</button>
+            <button type="button" class="act-btn btn-slate" onclick="stepVideoFrame(1)">⏭️ إطار تالي</button>
+            <button type="button" class="act-btn btn-slate" onclick="setVideoSpeed(0.25)">🐢 0.25x</button>
+            <button type="button" class="act-btn btn-slate" onclick="setVideoSpeed(0.5)">🚶 0.5x</button>
+            <button type="button" class="act-btn btn-slate" onclick="setVideoSpeed(1.0)">⚡ 1x</button>
+            <button type="button" class="act-btn btn-amber" id="vlClearPointsBtn">🧹 مسح النقاط (0/3)</button>
+            <button type="button" class="act-btn btn-green" id="vlSnapshotBtn">📸 تحميل اللقطة</button>
+          </div>
+
+          <div class="live-preview-bar" style="margin-top:14px;">
+            <div>📐 <strong>الزاوية المقاسة:</strong> <span id="vlAngleDisplay" style="color:var(--green); font-weight:800; font-size:17px;">-- °</span></div>
+            <button type="button" class="act-btn btn-indigo" id="vlAnalyzeAiBtn">🧠 تحليل الزاوية واقتراح تمارين تصحيحية (AI)</button>
+          </div>
+          <div id="vlAiLoader" style="display:none; color:var(--blue); font-size:13px; margin-top:8px;">⏳ الذكاء الاصطناعي يحلل الوضعية الحركية...</div>
+        </div>
+
+        <div class="card-box" id="vlResultCard" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <h3>📋 التقرير البيوميكانيكي والتصحيحي (الذكاء الاصطناعي)</h3>
+            <div style="display:flex; gap:7px; flex-wrap:wrap;">
+              <button type="button" class="act-btn btn-green" id="vlSaveAnalysisBtn">💾 حفظ دائم</button>
+              <button type="button" class="act-btn btn-red" id="vlDeleteCurrentBtn">🗑️ حذف التقرير</button>
+              <button type="button" class="act-btn btn-blue" id="vlNewAnalysisBtn">🔄 تحليل جديد</button>
+            </div>
+          </div>
+          <div id="vlAiOutput" class="acad-content" style="font-size:14px;"></div>
+        </div>
+
+        <div class="card-box">
+          <h3>📂 أرشيف التحليلات الحركية المحفوظة</h3>
+          <p class="form-hint">اضغط على أي تحليل لعرضه أو اضغط ✖ لحذفه.</p>
+          <div class="saved-list" id="vlSavedList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    var currentLang = "ar";
+    var currentPlan = null;
+    var activeFormat = "infographic";
+    var activeAcadCategory = "الكل";
+    var currentEvalRecords = [];
+    var currentAnnualRecords = [];
+    var activeEvalMode = "term";
+
+    /* نظام الجلسات وحسابات الأساتذة */
+    var authToken = localStorage.getItem("hissati_token") || "";
+    var currentTeacherUser = null;
+    var isRegisterMode = false;
+
+    function authHeaders(extra) {
+      var h = Object.assign({ "Content-Type": "application/json" }, extra || {});
+      if (authToken) h["X-Auth-Token"] = authToken;
+      return h;
+    }
+
+    function openAuthModal() {
+      document.getElementById("authModal").style.display = "flex";
+      document.getElementById("authError").textContent = "";
+    }
+
+    function closeAuthModal() {
+      document.getElementById("authModal").style.display = "none";
+    }
+
+    document.getElementById("authSwitchModeBtn").addEventListener("click", function () {
+      isRegisterMode = !isRegisterMode;
+      document.getElementById("authRegisterFields").style.display = isRegisterMode ? "block" : "none";
+      document.getElementById("authTitle").textContent = isRegisterMode ? "📝 إنشاء حساب أستاذ جديد" : "🔐 دخول الأستاذ إلى منصة «حِصّتي»";
+      document.getElementById("authSubmitBtn").textContent = isRegisterMode ? "إنشاء الحساب والدخول" : "دخول";
+      this.textContent = isRegisterMode ? "لدي حساب بالفعل؟ تسجيل الدخول" : "ليس لديك حساب؟ أنشئ حساب أستاذ جديد";
+      document.getElementById("authError").textContent = "";
+    });
+
+    document.getElementById("authSubmitBtn").addEventListener("click", async function () {
+      var endpoint = isRegisterMode ? "/api/auth/register" : "/api/auth/login";
+      var body = {
+        email: document.getElementById("authEmail").value.trim(),
+        password: document.getElementById("authPassword").value.trim()
+      };
+      if (isRegisterMode) {
+        body.full_name = document.getElementById("authFullName").value.trim();
+        body.school_name = document.getElementById("authSchoolName").value.trim();
+      }
+      var res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      var data = await res.json();
+      if (data.status !== "ok") {
+        document.getElementById("authError").textContent = data.message || "حدث خطأ.";
+        return;
+      }
+      authToken = data.user.token;
+      localStorage.setItem("hissati_token", authToken);
+      applyTeacherSession(data.user);
+      closeAuthModal();
+      refreshAllTeacherData();
+    });
+
+    function applyTeacherSession(user) {
+      currentTeacherUser = user;
+      document.getElementById("teacherAccountBtn").textContent = "👤 " + user.full_name;
+      document.getElementById("dashWelcomeTitle").textContent = "🏅 مرحباً أستاذ(ة) " + user.full_name + " في منصة «حِصّتي»";
+      if (document.getElementById("lpTeacher")) document.getElementById("lpTeacher").value = user.full_name;
+      if (document.getElementById("lpSchool") && user.school_name) document.getElementById("lpSchool").value = user.school_name;
+    }
+
+    /* مبدّل الخلفيات الرياضية */
+    var sportThemes = [
+      { cls: "", label: "🏟️ خلفية: المضمار" },
+      { cls: "theme-pitch", label: "⚽ خلفية: الملعب" },
+      { cls: "theme-photo", label: "🏃‍♂️ خلفية: الميدان" }
+    ];
+    var currentThemeIdx = 0;
+    document.getElementById("themeToggleBtn").addEventListener("click", function () {
+      currentThemeIdx = (currentThemeIdx + 1) % sportThemes.length;
+      document.body.className = sportThemes[currentThemeIdx].cls;
+      this.textContent = sportThemes[currentThemeIdx].label;
+    });
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    fetch("/api/health").then(function (r) { return r.json(); }).then(function (d) {
+      if (d && d.status === "ok") {
+        document.getElementById("statusText").textContent = "الخادم نشط (" + (d.model || "Hybrid") + ")";
+        document.getElementById("dashModelName").textContent = d.model || "Hybrid AI";
+      }
+    }).catch(function () { document.getElementById("statusDot").style.background = "#ef4444"; });
+
+    function refreshDashboardStats() {
+      fetch("/api/stats", { headers: authHeaders() }).then(function (r) { return r.json(); }).then(function (d) {
+        if (d && d.stats) {
+          document.getElementById("dashSavedCount").textContent = d.stats.saved_lessons_count || 0;
+          document.getElementById("dashEvalCount").textContent = d.stats.total_evaluations || 0;
+          document.getElementById("dashAcademyCount").textContent = d.stats.academy_articles_count || 0;
+          document.getElementById("trkTotalCount").textContent = d.stats.total_evaluations || 0;
+          document.getElementById("trkAvgScore").textContent = Number(d.stats.average_score || 0).toFixed(2);
+          document.getElementById("trkMaxScore").textContent = Number(d.stats.max_score || 0).toFixed(2);
+        }
+      }).catch(function () {});
+    }
+
+    function switchTab(target) {
+      document.querySelectorAll(".nav-item").forEach(function (el) {
+        var isMatch = el.getAttribute("data-target") === target;
+        el.classList.toggle("active", isMatch);
+        if (isMatch) document.getElementById("pageTitle").textContent = el.textContent.trim();
+      });
+      document.querySelectorAll(".section-view").forEach(function (sec) { sec.classList.remove("active"); });
+      var tv = document.getElementById("view-" + target);
+      if (tv) tv.classList.add("active");
+
+      var ncb = document.getElementById("newChatBtn");
+      if (ncb) ncb.style.display = (target === "ai") ? "inline-block" : "none";
+
+      if (target === "dashboard") refreshDashboardStats();
+      if (target === "academy") loadAcademyArticles();
+      if (target === "tracking") loadEvaluations();
+      if (target === "lessons") refreshArchive();
+      if (target === "video_lab") { setTimeout(syncVlCanvasSize, 80); refreshVideoAnalysesArchive(); }
+    }
+
+    document.querySelectorAll(".nav-item").forEach(function (item) {
+      item.addEventListener("click", function () { switchTab(item.getAttribute("data-target")); });
+    });
+
+    /* المساعد الذكي */
+    var chatMessages = document.getElementById("chatMessages");
+    var chatForm = document.getElementById("chatForm");
+    var chatInput = document.getElementById("chatInput");
+    var sendBtn = document.getElementById("sendBtn");
+
+    document.getElementById("newChatBtn").addEventListener("click", function () {
+      chatMessages.innerHTML = '<div class="msg-row bot"><div class="msg-bubble">مرحبا بيكم في ميدان «حِصّتي»، كيف يمكن المساعدة😀 :</div></div>';
+    });
+
+    document.querySelectorAll(".quick-chip").forEach(function (c) {
+      c.addEventListener("click", function () {
+        chatInput.value = c.getAttribute("data-prompt");
+        chatForm.dispatchEvent(new Event("submit"));
+      });
+    });
+
+    function formatReplyText(txt) {
+      return txt.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>");
+    }
+
+    chatForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var message = chatInput.value.trim();
+      if (!message) return;
+      chatMessages.innerHTML += '<div class="msg-row user"><div class="msg-bubble">' + escapeHtml(message) + '</div></div>';
+      chatInput.value = ""; sendBtn.disabled = true;
+      var botRow = document.createElement("div"); botRow.className = "msg-row bot";
+      var botBubble = document.createElement("div"); botBubble.className = "msg-bubble";
+      botBubble.innerHTML = '<span style="color:var(--blue);">⏳ جاري المعالجة...</span>';
+      botRow.appendChild(botBubble); chatMessages.appendChild(botRow);
+      try {
+        var res = await fetch("/api/chat", { method: "POST", headers: authHeaders(), body: JSON.stringify({ message: message, lang: currentLang }) });
+        var data = await res.json();
+        botBubble.innerHTML = formatReplyText(data.reply || data.response || "");
+        if (data.image_url) botBubble.innerHTML += '<br><img src="' + data.image_url + '" style="width:100%;max-height:380px;object-fit:cover;border-radius:8px;margin-top:8px;">';
+      } catch (err) { botBubble.textContent = "خطأ في الاتصال بالخادم."; }
+      finally { sendBtn.disabled = false; chatMessages.scrollTop = chatMessages.scrollHeight; }
+    });
+
+    /* تخطيط الدروس */
+    function setLessonFormat(fmt) {
+      activeFormat = fmt;
+      document.getElementById("tabInfographicBtn").classList.toggle("active", fmt === "infographic");
+      document.getElementById("tabOfficialBtn").classList.toggle("active", fmt === "official");
+      document.getElementById("formatInfographicView").style.display = fmt === "infographic" ? "block" : "none";
+      document.getElementById("formatOfficialView").style.display = fmt === "official" ? "block" : "none";
+    }
+
+    function appendOfficialRow(tbody, ph) {
+      var tr = document.createElement("tr");
+      tr.innerHTML = '<td contenteditable="true"><strong>' + (ph.name || "") + '</strong><br><small>' + (ph.duration || "") + '</small></td><td contenteditable="true">' + (ph.content || "") + '</td><td contenteditable="true">' + (ph.organization || "") + '</td><td contenteditable="true">' + (ph.criteria || "") + '</td><td class="no-print"><button type="button" class="del-row-btn">✖</button></td>';
+      tr.querySelector(".del-row-btn").onclick = function () { tr.remove(); };
+      tbody.appendChild(tr);
+    }
+
+    function renderDualLessonPlan(plan) {
+      currentPlan = plan;
+      var objs = plan.objectives || [];
+      var prep = plan.prep || {};
+      var main = plan.main || {};
+      var exp = main.explain || {}, stg = main.stages || {}, drl = main.drills || {};
+      var fin = plan.final || {}, evl = plan.evaluation || {}, saf = plan.safety || [], suc = plan.success || [];
+
+      var drillsHtml = (drl.items || []).map(function (d) {
+        return '<div class="drill-mini"><span contenteditable="true">' + d.title + '</span>' + (d.image_url ? '<img src="' + d.image_url + '" />' : '') + '</div>';
+      }).join("");
+
+      document.getElementById("formatInfographicView").innerHTML =
+        '<div class="info-poster">' +
+          '<div class="info-header"><h3 contenteditable="true">المذكرة البيداغوجية لحصة التربية البدنية والرياضية</h3><div class="info-subtitle" contenteditable="true">' + plan.activity + ' - ' + plan.session_type + '</div></div>' +
+          '<div class="info-meta-row">' +
+            '<div class="info-meta-card"><div class="m-head">📣 الوسائل</div><div class="m-body" contenteditable="true">' + plan.equipment + '</div></div>' +
+            '<div class="info-meta-card"><div class="m-head">👥 الفئة</div><div class="m-body" contenteditable="true">' + plan.level + '<br><small>(' + plan.class_group + ')</small></div></div>' +
+            '<div class="info-meta-card"><div class="m-head">⏱️ المدة</div><div class="m-body" contenteditable="true">' + plan.duration + '</div></div>' +
+            '<div class="info-meta-card"><div class="m-head">📍 المكان</div><div class="m-body" contenteditable="true">' + plan.location + '</div></div>' +
+            '<div class="info-meta-card"><div class="m-head">🎯 الأهداف</div><div class="m-body"><ul contenteditable="true">' + objs.map(function (o) { return '<li>' + o + '</li>'; }).join("") + '</ul></div></div>' +
+          '</div>' +
+          '<div class="info-phases-grid">' +
+            '<div class="phase-col orange"><div class="phase-head">1. المرحلة التحضيرية (' + prep.duration + ')</div><div class="phase-body"><div><strong>الهدف:</strong> ' + prep.objective + '<ul>' + (prep.exercises || []).map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul></div>' + (prep.image_url ? '<img class="phase-img" src="' + prep.image_url + '" />' : '') + '</div></div>' +
+            '<div class="phase-col blue"><div class="phase-head">2. المرحلة الرئيسية (' + (main.duration || "30 د") + ')</div><div class="main-sub-grid">' +
+              '<div class="sub-box"><h5>' + exp.title + '</h5>' + (exp.image_url ? '<img class="phase-img" style="height:110px;" src="' + exp.image_url + '" />' : '') + '<ul>' + (exp.points || []).map(function (p) { return '<li>✔ ' + p + '</li>'; }).join("") + '</ul></div>' +
+              '<div class="sub-box"><h5>' + stg.title + '</h5>' + (stg.image_url ? '<img class="phase-img" style="height:110px;" src="' + stg.image_url + '" />' : '') + '<ul>' + (stg.points || []).map(function (p) { return '<li>✔ ' + p + '</li>'; }).join("") + '</ul></div>' +
+              '<div class="sub-box"><h5>' + drl.title + '</h5>' + drillsHtml + '</div>' +
+            '</div></div>' +
+            '<div class="phase-col green"><div class="phase-head">3. المرحلة الختامية (' + fin.duration + ')</div><div class="phase-body"><div><strong>الهدف:</strong> ' + fin.objective + '<ul>' + (fin.activities || []).map(function (a) { return '<li>' + a + '</li>'; }).join("") + '</ul></div>' + (fin.image_url ? '<img class="phase-img" src="' + fin.image_url + '" />' : '') + '</div></div>' +
+          '</div>' +
+          '<div class="info-bottom-grid">' +
+            '<div class="bot-card pink"><h5>📈 التقويم</h5><ul>' + (evl.points || []).map(function (p) { return '<li>' + p + '</li>'; }).join("") + '</ul></div>' +
+            '<div class="bot-card mint"><h5>🛡️ السلامة</h5><ul>' + saf.map(function (s) { return '<li>' + s + '</li>'; }).join("") + '</ul></div>' +
+            '<div class="bot-card purple"><h5>🏆 معايير النجاح</h5><ul>' + suc.map(function (s) { return '<li>' + s + '</li>'; }).join("") + '</ul></div>' +
+            '<div class="bot-card slogan">🏅 ' + (plan.slogan || "") + '</div>' +
+          '</div>' +
+        '</div>';
+
+      document.getElementById("offMetaGrid").innerHTML = '<div><span>المؤسسة:</span> ' + plan.school + '</div><div><span>الأستاذ:</span> ' + plan.teacher + '</div><div><span>المستوى:</span> ' + plan.level + '</div><div><span>الفوج:</span> ' + plan.class_group + '</div><div><span>النشاط:</span> ' + plan.activity + '</div><div><span>المدة:</span> ' + plan.duration + '</div>';
+      document.getElementById("offCompBox").innerHTML = '<strong>📌 الموضوع:</strong> ' + plan.session_type + '<br><strong>🎯 الأهداف:</strong> ' + objs.join(" — ");
+      var tbody = document.getElementById("offTableBody");
+      tbody.innerHTML = "";
+      appendOfficialRow(tbody, { name: "المرحلة التحضيرية", duration: prep.duration, content: (prep.exercises || []).join(" • "), organization: "انتشار في الملعب", criteria: "الاستعداد البدني" });
+      appendOfficialRow(tbody, { name: "المرحلة الرئيسية", duration: main.duration, content: (drl.items || []).map(function (d) { return d.title; }).join("<br>"), organization: "ورشات متكافئة", criteria: (evl.points || []).join(" • ") });
+      appendOfficialRow(tbody, { name: "المرحلة الختامية", duration: fin.duration, content: (fin.activities || []).join(" • "), organization: "نصف دائرة", criteria: "العودة للهدوء" });
+      document.getElementById("offSafetyBox").innerHTML = "<strong>⚠️ السلامة:</strong> " + saf.join(" | ");
+
+      document.getElementById("lessonSheet").classList.add("visible");
+      setLessonFormat(activeFormat);
+    }
+
+    document.getElementById("addPhaseBtn").addEventListener("click", function () {
+      appendOfficialRow(document.getElementById("offTableBody"), { name: "وضعية إضافية", duration: "10 د", content: "...", organization: "ورشات", criteria: "..." });
+    });
+
+    document.getElementById("generateLessonBtn").addEventListener("click", async function () {
+      var btn = document.getElementById("generateLessonBtn"), loader = document.getElementById("lessonLoader");
+      btn.disabled = true; loader.style.display = "inline";
+      try {
+        var res = await fetch("/api/lesson-plan", {
+          method: "POST", headers: authHeaders(),
+          body: JSON.stringify({
+            school: document.getElementById("lpSchool").value, teacher: document.getElementById("lpTeacher").value,
+            level: document.getElementById("lpLevel").value, class_group: document.getElementById("lpClassGroup").value,
+            domain: document.getElementById("lpDomain").value, activity: document.getElementById("lpActivity").value,
+            session_type: document.getElementById("lpSessionType").value, duration: document.getElementById("lpDuration").value,
+            location: document.getElementById("lpLocation").value, equipment: document.getElementById("lpEquipment").value,
+            objective: document.getElementById("lpObjective").value
+          })
+        });
+        var data = await res.json();
+        if (data && data.plan) renderDualLessonPlan(data.plan);
+      } finally { btn.disabled = false; loader.style.display = "none"; }
+    });
+
+    document.getElementById("saveLessonBtn").addEventListener("click", async function () {
+      if (!currentPlan) return;
+      await fetch("/api/lessons", { method: "POST", headers: authHeaders(), body: JSON.stringify(currentPlan) });
+      refreshArchive(); refreshDashboardStats(); alert("✅ تم حفظ المذكرة في حسابك.");
+    });
+
+    async function refreshArchive() {
+      var list = document.getElementById("savedLessonsList");
+      var res = await fetch("/api/lessons", { headers: authHeaders() }); var data = await res.json();
+      var lessons = data.lessons || [];
+      list.innerHTML = lessons.length ? "" : '<span style="color:#cbd5e1;font-size:12.5px;">لا توجد مذكرات محفوظة بعد.</span>';
+      lessons.forEach(function (item) {
+        var chip = document.createElement("div"); chip.className = "saved-chip";
+        chip.innerHTML = '<span>📄 ' + escapeHtml(item.activity) + ' (' + escapeHtml(item.level) + ')</span>';
+        chip.onclick = function () { renderDualLessonPlan(item); };
+        var del = document.createElement("span"); del.textContent = "✖"; del.style.color = "#ef4444";
+        del.onclick = async function (e) { e.stopPropagation(); await fetch("/api/lessons/" + item.db_id, { method: "DELETE", headers: authHeaders() }); refreshArchive(); };
+        chip.appendChild(del); list.appendChild(chip);
+      });
+    }
+
+    document.getElementById("exportWordBtn").addEventListener("click", function () {
+      if (!currentPlan) return;
+      var html = '<html dir="rtl"><body style="font-family:Arial;direction:rtl;"><h2>مذكرة: ' + currentPlan.activity + '</h2><p>' + document.getElementById("offCompBox").innerHTML + '</p></body></html>';
+      var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff", html], { type: "application/msword" })); a.download = "مذكرة.doc"; a.click();
+    });
+
+    document.getElementById("copyLessonBtn").addEventListener("click", function () {
+      navigator.clipboard.writeText(document.getElementById("formatInfographicView").innerText); alert("📋 تم النسخ.");
+    });
+
+    /* الأكاديمية */
+    async function typeWriterAcademy(el, fullText) {
+      el.textContent = ""; var i = 0;
+      return new Promise(function (resolve) {
+        var timer = setInterval(function () {
+          el.textContent += fullText.slice(i, i + 5); i += 5;
+          if (i >= fullText.length) { clearInterval(timer); resolve(); }
+        }, 12);
+      });
+    }
+
+    async function loadAcademyArticles() {
+      var grid = document.getElementById("academyGrid");
+      var q = document.getElementById("acadSearchInput").value.trim();
+      var res = await fetch("/api/academy?category=" + encodeURIComponent(activeAcadCategory) + "&search=" + encodeURIComponent(q), { headers: authHeaders() });
+      var data = await res.json();
+      var bar = document.getElementById("acadFilterPills");
+      bar.innerHTML = "";
+      ["الكل"].concat(data.categories || []).forEach(function (cat) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "cat-pill" + (activeAcadCategory === cat ? " active" : "");
+        b.textContent = cat; b.onclick = function () { activeAcadCategory = cat; loadAcademyArticles(); }; bar.appendChild(b);
+      });
+      grid.innerHTML = "";
+      (data.articles || []).forEach(function (art) {
+        var card = document.createElement("div"); card.className = "acad-card";
+        card.innerHTML = '<div><div style="display:flex;justify-content:space-between;"><span class="acad-cat">🤖 ' + escapeHtml(art.category) + '</span><button type="button" class="del-row-btn">✖</button></div><h4>' + escapeHtml(art.title) + '</h4><div class="acad-content">' + escapeHtml(art.content) + '</div></div>';
+        card.querySelector(".del-row-btn").onclick = async function () { await fetch("/api/academy/" + art.id, { method: "DELETE", headers: authHeaders() }); loadAcademyArticles(); };
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById("acadSearchInput").addEventListener("input", loadAcademyArticles);
+    document.getElementById("generateAcademyBtn").addEventListener("click", async function () {
+      var topic = document.getElementById("acadNewTopic").value.trim();
+      var category = document.getElementById("acadNewCategory").value.trim() || "مرجع علمي";
+      if (!topic) return;
+      var btn = document.getElementById("generateAcademyBtn"), loader = document.getElementById("acadLoader");
+      btn.disabled = true; loader.style.display = "inline";
+      try {
+        var res = await fetch("/api/academy/generate", { method: "POST", headers: authHeaders(), body: JSON.stringify({ topic: topic, category: category }) });
+        var d = await res.json();
+        document.getElementById("acadNewTopic").value = "";
+        await loadAcademyArticles();
+        var el = document.querySelector("#academyGrid .acad-card .acad-content");
+        if (el && d.article) await typeWriterAcademy(el, d.article.content);
+      } finally { btn.disabled = false; loader.style.display = "none"; }
+    });
+
+    /* التقويم والمتابعة */
+    function getAutoRemarkJS(avg) {
+      if (avg >= 18) return "امتياز وتفوق رائع";
+      if (avg >= 16) return "أداء ممتاز ومتميز جداً";
+      if (avg >= 14) return "نتائج جيدة جداً";
+      if (avg >= 12) return "أداء جيد ومقبول";
+      if (avg >= 10) return "نتائج متوسطة";
+      return "دون المتوسط، يحتاج للمتابعة";
+    }
+
+    function setEvalViewMode(mode) {
+      activeEvalMode = mode;
+      document.getElementById("tabTermReportBtn").classList.toggle("active", mode === "term");
+      document.getElementById("tabAnnualReportBtn").classList.toggle("active", mode === "annual");
+      document.getElementById("termReportContainer").style.display = mode === "term" ? "block" : "none";
+      document.getElementById("annualReportContainer").style.display = mode === "annual" ? "block" : "none";
+    }
+
+    function updateLiveEvalPreview() {
+      var a = parseFloat(document.getElementById("evEvalScore").value), b = parseFloat(document.getElementById("evContinuousScore").value), c = parseFloat(document.getElementById("evExamScore").value);
+      if (!isNaN(a) && !isNaN(b) && !isNaN(c)) {
+        var avg = Math.round(((a + b + c) / 3) * 100) / 100;
+        document.getElementById("liveAvgPreview").textContent = avg.toFixed(2) + " / 20";
+        document.getElementById("liveRemarkPreview").textContent = getAutoRemarkJS(avg);
+        document.getElementById("evNotes").value = getAutoRemarkJS(avg);
+      }
+    }
+    ["evEvalScore", "evContinuousScore", "evExamScore"].forEach(function (id) { document.getElementById(id).addEventListener("input", updateLiveEvalPreview); });
+
+    async function loadEvaluations() {
+      var grp = document.getElementById("filterClassInput").value.trim();
+      var trm = document.getElementById("filterTermSelect").value;
+      var res = await fetch("/api/evaluations?class_group=" + encodeURIComponent(grp), { headers: authHeaders() });
+      var data = await res.json();
+      var all = data.records || [];
+      var filtered = trm ? all.filter(function (r) { return r.term === trm; }) : all;
+      currentEvalRecords = filtered;
+
+      var tbody = document.getElementById("evalTableBody");
+      tbody.innerHTML = "";
+      filtered.forEach(function (rec, idx) {
+        var tr = document.createElement("tr");
+        tr.innerHTML = '<td>' + (idx + 1) + '</td><td><strong>' + escapeHtml(rec.student_name) + '</strong></td><td>' + escapeHtml(rec.class_group) + '</td><td>' + escapeHtml(rec.term) + '</td><td>' + escapeHtml(rec.activity) + '</td><td>' + Number(rec.eval_score || 0).toFixed(2) + '</td><td>' + Number(rec.continuous_score || 0).toFixed(2) + '</td><td>' + Number(rec.exam_score || 0).toFixed(2) + '</td><td><strong>' + Number(rec.score || 0).toFixed(2) + '</strong></td><td>' + escapeHtml(rec.notes) + '</td><td class="no-print"><button type="button" class="del-row-btn">✖</button></td>';
+        tr.querySelector(".del-row-btn").onclick = async function () { await fetch("/api/evaluations/" + rec.id, { method: "DELETE", headers: authHeaders() }); loadEvaluations(); };
+        tbody.appendChild(tr);
+      });
+
+      var map = {};
+      all.forEach(function (r) {
+        var k = r.student_name + "||" + r.class_group;
+        if (!map[k]) map[k] = { name: r.student_name, grp: r.class_group, t1: null, t2: null, t3: null };
+        if (r.term === "الفصل الثاني") map[k].t2 = Number(r.score);
+        else if (r.term === "الفصل الثالث") map[k].t3 = Number(r.score);
+        else map[k].t1 = Number(r.score);
+      });
+      var annTbody = document.getElementById("annualTableBody");
+      annTbody.innerHTML = "";
+      Object.values(map).forEach(function (st, idx) {
+        var vals = [st.t1, st.t2, st.t3].filter(function (v) { return v !== null; });
+        var ann = vals.length ? (vals.reduce(function (x, y) { return x + y; }, 0) / vals.length) : 0;
+        var tr = document.createElement("tr");
+        tr.innerHTML = '<td>' + (idx + 1) + '</td><td><strong>' + escapeHtml(st.name) + '</strong></td><td>' + escapeHtml(st.grp) + '</td><td>' + (st.t1 !== null ? st.t1.toFixed(2) : "-") + '</td><td>' + (st.t2 !== null ? st.t2.toFixed(2) : "-") + '</td><td>' + (st.t3 !== null ? st.t3.toFixed(2) : "-") + '</td><td><strong>' + ann.toFixed(2) + ' / 20</strong></td><td>' + getAutoRemarkJS(ann) + '</td>';
+        annTbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById("evalForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      await fetch("/api/evaluations", {
+        method: "POST", headers: authHeaders(),
+        body: JSON.stringify({
+          student_name: document.getElementById("evStudentName").value, class_group: document.getElementById("evClassGroup").value,
+          term: document.getElementById("evTerm").value, activity: document.getElementById("evActivity").value,
+          eval_score: parseFloat(document.getElementById("evEvalScore").value),
+          continuous_score: parseFloat(document.getElementById("evContinuousScore").value),
+          exam_score: parseFloat(document.getElementById("evExamScore").value),
+          notes: document.getElementById("evNotes").value
+        })
+      });
+      document.getElementById("evStudentName").value = "";
+      loadEvaluations(); refreshDashboardStats();
+    });
+    document.getElementById("filterClassInput").addEventListener("input", loadEvaluations);
+    document.getElementById("filterTermSelect").addEventListener("change", loadEvaluations);
+    document.getElementById("printEvalPdfBtn").addEventListener("click", function () { window.print(); });
+
+    /* مختبر تحليل الفيديو الحركي */
+    var vlVideo = document.getElementById("vlVideo");
+    var vlCanvas = document.getElementById("vlCanvas");
+    var vlCtx = vlCanvas.getContext("2d");
+    var vlPoints = [];
+    var vlMeasuredAngle = null;
+    var vlCurrentAnalysisText = "";
+
+    function syncVlCanvasSize() {
+      var rect = vlVideo.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        vlCanvas.width = rect.width;
+        vlCanvas.height = rect.height;
+        drawVlOverlay();
+      }
+    }
+
+    function calculateAngle3Points(p1, p2, p3) {
+      var v1x = p1.x - p2.x, v1y = p1.y - p2.y;
+      var v2x = p3.x - p2.x, v2y = p3.y - p2.y;
+      var dot = v1x * v2x + v1y * v2y;
+      var mag1 = Math.hypot(v1x, v1y), mag2 = Math.hypot(v2x, v2y);
+      if (!mag1 || !mag2) return 0;
+      return Math.round((Math.acos(Math.max(-1, Math.min(1, dot / (mag1 * mag2)))) * 180 / Math.PI) * 10) / 10;
+    }
+
+    function drawVlOverlay() {
+      vlCtx.clearRect(0, 0, vlCanvas.width, vlCanvas.height);
+      if (!vlPoints.length) return;
+      vlCtx.lineWidth = 3; vlCtx.strokeStyle = "#10b981";
+      if (vlPoints.length >= 2) {
+        vlCtx.beginPath(); vlCtx.moveTo(vlPoints[0].x, vlPoints[0].y); vlCtx.lineTo(vlPoints[1].x, vlPoints[1].y);
+        if (vlPoints.length === 3) vlCtx.lineTo(vlPoints[2].x, vlPoints[2].y);
+        vlCtx.stroke();
+      }
+      vlPoints.forEach(function (pt, idx) {
+        vlCtx.beginPath(); vlCtx.arc(pt.x, pt.y, 6, 0, Math.PI * 2);
+        vlCtx.fillStyle = idx === 1 ? "#e11d48" : "#38bdf8"; vlCtx.fill();
+        vlCtx.strokeStyle = "#fff"; vlCtx.lineWidth = 2; vlCtx.stroke();
+      });
+      if (vlPoints.length === 3 && vlMeasuredAngle !== null) {
+        var v = vlPoints[1];
+        vlCtx.fillStyle = "rgba(6, 18, 28, 0.9)"; vlCtx.fillRect(v.x + 10, v.y - 28, 76, 26);
+        vlCtx.fillStyle = "#facc15"; vlCtx.font = "bold 15px Arial"; vlCtx.fillText(vlMeasuredAngle + "°", v.x + 18, v.y - 10);
+      }
+    }
+
+    function resetVideoLabForNewAnalysis() {
+      vlPoints = []; vlMeasuredAngle = null; vlCurrentAnalysisText = "";
+      vlVideo.pause(); vlVideo.removeAttribute("src"); vlVideo.load();
+      vlCtx.clearRect(0, 0, vlCanvas.width, vlCanvas.height);
+      document.getElementById("vlVideoInput").value = "";
+      document.getElementById("vlTeacherNote").value = "";
+      document.getElementById("vlAngleDisplay").textContent = "-- °";
+      document.getElementById("vlClearPointsBtn").textContent = "🧹 مسح النقاط (0/3)";
+      document.getElementById("vlResultCard").style.display = "none";
+      document.getElementById("vlAiOutput").textContent = "";
+    }
+
+    async function refreshVideoAnalysesArchive() {
+      var list = document.getElementById("vlSavedList");
+      try {
+        var res = await fetch("/api/video-lab/saved", { headers: authHeaders() });
+        var data = await res.json();
+        var items = data.analyses || [];
+        list.innerHTML = items.length ? "" : '<span style="font-size:12.5px;color:#cbd5e1;">لا توجد تحليلات محفوظة بعد.</span>';
+        items.forEach(function (item) {
+          var chip = document.createElement("div"); chip.className = "saved-chip";
+          chip.innerHTML = '<span>🎥 ' + escapeHtml(item.activity) + ' • ' + escapeHtml(item.joint_name) + ' (' + item.angle_deg + '°)</span>';
+          chip.onclick = function () {
+            document.getElementById("vlActivity").value = item.activity;
+            document.getElementById("vlJointName").value = item.joint_name;
+            document.getElementById("vlTeacherNote").value = item.teacher_note || "";
+            document.getElementById("vlAngleDisplay").textContent = item.angle_deg + " °";
+            vlCurrentAnalysisText = item.analysis_text;
+            document.getElementById("vlAiOutput").textContent = item.analysis_text;
+            document.getElementById("vlResultCard").style.display = "block";
+          };
+          var del = document.createElement("span"); del.textContent = "✖"; del.style.color = "#ef4444";
+          del.onclick = async function (e) {
+            e.stopPropagation();
+            await fetch("/api/video-lab/saved/" + item.id, { method: "DELETE", headers: authHeaders() });
+            refreshVideoAnalysesArchive();
+          };
+          chip.appendChild(del); list.appendChild(chip);
+        });
+      } catch (err) {}
+    }
+
+    document.getElementById("vlVideoInput").addEventListener("change", function (e) {
+      var file = e.target.files[0]; if (!file) return;
+      vlVideo.src = URL.createObjectURL(file);
+      vlPoints = []; vlMeasuredAngle = null;
+      document.getElementById("vlAngleDisplay").textContent = "-- °";
+      vlVideo.onloadedmetadata = function () { setTimeout(syncVlCanvasSize, 100); };
+    });
+
+    vlCanvas.addEventListener("click", function (e) {
+      if (!vlVideo.src) { alert("اختر ملف فيديو أولاً."); return; }
+      syncVlCanvasSize();
+      var rect = vlCanvas.getBoundingClientRect();
+      if (vlPoints.length >= 3) vlPoints = [];
+      vlPoints.push({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+      document.getElementById("vlClearPointsBtn").textContent = "🧹 مسح النقاط (" + vlPoints.length + "/3)";
+      if (vlPoints.length === 3) {
+        vlMeasuredAngle = calculateAngle3Points(vlPoints[0], vlPoints[1], vlPoints[2]);
+        document.getElementById("vlAngleDisplay").textContent = vlMeasuredAngle + " °";
+      } else {
+        vlMeasuredAngle = null; document.getElementById("vlAngleDisplay").textContent = "-- °";
+      }
+      drawVlOverlay();
+    });
+
+    document.getElementById("vlPlayPauseBtn").addEventListener("click", function () {
+      if (!vlVideo.src) return;
+      if (vlVideo.paused) vlVideo.play(); else vlVideo.pause();
+    });
+
+    document.getElementById("vlClearPointsBtn").addEventListener("click", function () {
+      vlPoints = []; vlMeasuredAngle = null;
+      document.getElementById("vlAngleDisplay").textContent = "-- °";
+      document.getElementById("vlClearPointsBtn").textContent = "🧹 مسح النقاط (0/3)";
+      drawVlOverlay();
+    });
+
+    document.getElementById("vlSnapshotBtn").addEventListener("click", function () {
+      if (!vlVideo.src) return;
+      var out = document.createElement("canvas"); out.width = vlCanvas.width; out.height = vlCanvas.height;
+      var octx = out.getContext("2d"); octx.drawImage(vlVideo, 0, 0, out.width, out.height); octx.drawImage(vlCanvas, 0, 0);
+      var a = document.createElement("a"); a.href = out.toDataURL("image/png"); a.download = "تحليل_حركي.png"; a.click();
+    });
+
+    document.getElementById("vlAnalyzeAiBtn").addEventListener("click", async function () {
+      if (vlMeasuredAngle === null) { alert("حدّد 3 نقاط على المفصل في الفيديو أولاً."); return; }
+      var btn = document.getElementById("vlAnalyzeAiBtn"), loader = document.getElementById("vlAiLoader");
+      btn.disabled = true; loader.style.display = "block";
+      try {
+        var res = await fetch("/api/video-lab/analyze", {
+          method: "POST", headers: authHeaders(),
+          body: JSON.stringify({
+            activity: document.getElementById("vlActivity").value.trim(),
+            joint_name: document.getElementById("vlJointName").value.trim(),
+            angle_deg: vlMeasuredAngle,
+            teacher_note: document.getElementById("vlTeacherNote").value.trim()
+          })
+        });
+        var data = await res.json();
+        if (data && data.analysis) {
+          vlCurrentAnalysisText = data.analysis;
+          document.getElementById("vlResultCard").style.display = "block";
+          await typeWriterAcademy(document.getElementById("vlAiOutput"), data.analysis);
+        }
+      } finally { btn.disabled = false; loader.style.display = "none"; }
+    });
+
+    document.getElementById("vlSaveAnalysisBtn").addEventListener("click", async function () {
+      var txt = document.getElementById("vlAiOutput").textContent.trim() || vlCurrentAnalysisText;
+      if (!txt) return;
+      await fetch("/api/video-lab/save", {
+        method: "POST", headers: authHeaders(),
+        body: JSON.stringify({
+          activity: document.getElementById("vlActivity").value.trim(),
+          joint_name: document.getElementById("vlJointName").value.trim(),
+          angle_deg: vlMeasuredAngle || 0,
+          teacher_note: document.getElementById("vlTeacherNote").value.trim(),
+          analysis_text: txt
+        })
+      });
+      refreshVideoAnalysesArchive();
+      alert("✅ تم حفظ التحليل الحركي في حسابك.");
+    });
+
+    document.getElementById("vlDeleteCurrentBtn").addEventListener("click", function () {
+      vlCurrentAnalysisText = "";
+      document.getElementById("vlAiOutput").textContent = "";
+      document.getElementById("vlResultCard").style.display = "none";
+    });
+
+    document.getElementById("vlNewAnalysisBtn").addEventListener("click", resetVideoLabForNewAnalysis);
+
+    function stepVideoFrame(dir) {
+      if (!vlVideo.src) return;
+      vlVideo.pause();
+      vlVideo.currentTime = Math.max(0, Math.min(vlVideo.duration || 0, vlVideo.currentTime + dir * 0.04));
+    }
+    function setVideoSpeed(rate) { if (vlVideo.src) { vlVideo.playbackRate = rate; vlVideo.play(); } }
+
+    function refreshAllTeacherData() {
+      refreshDashboardStats();
+      refreshArchive();
+      loadAcademyArticles();
+      loadEvaluations();
+      refreshVideoAnalysesArchive();
+    }
+
+    fetch("/api/auth/me", { headers: authHeaders() })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.user) applyTeacherSession(d.user);
+      })
+      .finally(function () { refreshAllTeacherData(); });
+  </script>
+</body>
+</html>

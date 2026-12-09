@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="courtGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="#e0f2fe"/>
+  <rect x="40" y="55" width="720" height="330" rx="16" fill="url(#courtGrad)" stroke="#ffffff" stroke-width="4"/>
+  <line x1="400" y1="55" x2="400" y2="385" stroke="#ffffff" stroke-width="3" stroke-dasharray="10,8" opacity="0.75"/>
+  <circle cx="400" cy="220" r="55" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.75"/>
+  
+        <path d="M 275 225 Q 400 135 525 225" fill="none" stroke="#facc15" stroke-width="4" stroke-dasharray="8,6"/>
+        <polygon points="263,295 275,265 287,295" fill="#f97316"/>
+        <polygon points="513,295 525,265 537,295" fill="#f97316"/>
+        <circle cx="275" cy="225" r="21" fill="#f97316" stroke="#fff" stroke-width="3"/>
+        <text x="275" y="231" fill="#fff" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle">A</text>
+        <circle cx="525" cy="225" r="21" fill="#22c55e" stroke="#fff" stroke-width="3"/>
+        <text x="525" y="231" fill="#fff" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle">B</text>
+        <circle cx="400" cy="180" r="11" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
+        
+  <text x="400" y="36" fill="#0f172a" font-family="Arial" font-size="18" font-weight="bold" text-anchor="middle">شرح المهارة</text>
+  <text x="400" y="422" fill="#334155" font-family="Arial" font-size="14" text-anchor="middle">كرة اليد</text>
+</svg>

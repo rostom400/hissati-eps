@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حِصّتي | Hissati — المنصة الرقمية لأساتذة التربية البدنية والرياضية</title>
+  <style>
+    :root {
+      --primary: #1f7a63;
+      --primary-dark: #155947;
+      --bg: #f4f7f6;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --success: #0f766e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    #auth-gate {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .auth-box {
+      width: 100%;
+      max-width: 430px;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--border);
+    }
+
+    .brand-title {
+      text-align: center;
+      color: var(--primary);
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .brand-sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 22px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #eef2f1;
+      padding: 5px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .status-msg {
+      font-size: 0.88rem;
+      margin-top: 12px;
+      text-align: center;
+      min-height: 20px;
+      line-height: 1.5;
+    }
+
+    .status-msg.error {
+      color: var(--danger);
+    }
+
+    .status-msg.info {
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    #app-shell {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .nav-btn.active,
+    .nav-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .btn-logout {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: var(--danger);
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 24px auto;
+      padding: 0 18px 40px;
+    }
+
+    .section-view {
+      display: none;
+    }
+
+    .section-view.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .card h2 {
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-size: 1.25rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .course-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background: #fafcfb;
+    }
+
+    .course-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: var(--primary-dark);
+    }
+
+    .course-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .output-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      white-space: pre-line;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 22px;
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="auth-gate">
+    <div class="auth-box">
+      <div class="brand-title">حِصّتي | Hissati</div>
+      <div class="brand-sub">المنصة الرقمية المتكاملة لأساتذة التربية البدنية والرياضية</div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tab-login" onclick="switchAuthTab('login')">تسجيل الدخول</button>
+        <button type="button" class="tab-btn" id="tab-register" onclick="switchAuthTab('register')">طلب إنشاء حساب</button>
+      </div>
+
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)">
+        <div class="form-group" id="name-group" style="display: none;">
+          <label for="auth-name">الاسم الكامل للأستاذ</label>
+          <input type="text" id="auth-name" placeholder="مثال: أ. محمد أمين" />
+        </div>
+
+        <div class="form-group">
+          <label for="auth-email">البريد الإلكتروني</label>
+          <input type="email" id="auth-email" required placeholder="teacher@example.com" />
+        </div>
+
+        <div class="form-group">
+          <label for="auth-password">كلمة المرور</label>
+          <input type="password" id="auth-password" required placeholder="••••••••" />
+        </div>
+
+        <button type="submit" class="btn-primary" id="auth-submit-btn">تسجيل الدخول</button>
+        <div class="status-msg" id="auth-status"></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="app-shell">
+    <header class="topbar">
+      <div class="nav-links">
+        <button type="button" class="nav-btn active" data-section="planning" onclick="openSection('planning', this)">تخطيط الدروس</button>
+        <button type="button" class="nav-btn" data-section="academy" onclick="openSection('academy', this)">أكاديمية الأستاذ</button>
+        <button type="button" class="nav-btn" data-section="assistant" onclick="openSection('assistant', this)">المساعد الذكي</button>
+        <button type="button" class="nav-btn" data-section="evaluation" onclick="openSection('evaluation', this)">التقويم والنقاط</button>
+        <button type="button" class="nav-btn" data-section="video" onclick="openSection('video', this)">تحليل الفيديو</button>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="btn-outline" onclick="openProfileModal()">👤 ملف الأستاذ</button>
+        <button type="button" class="btn-logout" onclick="logoutTeacher()">🚪 تسجيل الخروج</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="sec-planning" class="section-view active">
+        <div class="card">
+          <h2>تخطيط الدروس وتوليد المذكرات البيداغوجية</h2>
+          <p style="color: var(--muted); margin-bottom: 16px;">اختر الطور الدراسي والنشاط لتوليد مسودة مذكرة بيداغوجية منظمة.</p>
+
+          <div class="grid-3">
+            <div class="form-group">
+              <label for="plan-level">الطور التعليمي</label>
+              <select id="plan-level">
+                <option value="التعليم المتوسط">التعليم المتوسط</option>
+                <option value="التعليم الثانوي">التعليم الثانوي</option>
+                <option value="التعليم الابتدائي">التعليم الابتدائي</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="plan-activity">النشاط البدني الرياضي</label>
+              <input type="text" id="plan-activity" value="كرة اليد — التمرير والاستقبال" />
+            </div>
+            <div class="form-group">
+              <label for="plan-duration">المدة الزمنية</label>
+              <input type="text" id="plan-duration" value="60 دقيقة" />
+            </div>
+          </div>
+
+          <button type="button" class="btn-primary" style="max-width: 260px;" onclick="generateLessonPlan()">توليد المذكرة البيداغوجية</button>
+          <div class="output-box" id="lesson-output">اضغط على «توليد المذكرة البيداغوجية» لعرض المذكرة هنا.</div>
+        </div>
+      </section>
+
+      <section id="sec-academy" class="section-view">
+        <div class="card">
+          <h2>أكاديمية الأستاذ — التكوين المستمر والموارد البيداغوجية</h2>
+          <p style="color: var(--muted);">مساحة تكوينية مخصصة لأساتذة التربية البدنية والرياضية لمتابعة الوحدات التدريبية وتحميل النماذج.</p>
+
+          <div class="grid-3">
+            <div class="course-card">
+              <h3>1. هندسة الحصص والمذكرات</h3>
+              <p>نماذج جاهزة للمذكرات البيداغوجية، تدرج التعلمات، وصياغة الأهداف الإجرائية والتكوينية.</p>
+              <button type="button" class="btn-outline" onclick="downloadSampleNote('نموذج_مذكرة_بيداغوجية.txt', 'نموذج مذكرة بيداغوجية - منصة حِصّتي\nالنشاط: تربية بدنية ورياضية\nالمراحل: التحضيرية - التعلمية - الختامية')">تحميل نموذج المذكرة</button>
+            </div>
+
+            <div class="course-card">
+              <h3>2. الفسيولوجيا والقياسات الجسمية</h3>
+              <p>ملخصات حول الجهد البدني، مؤشرات اللياقة، وطرق القياس الميداني للتلاميذ والرياضيين.</p>
+              <button type="button" class="btn-outline" onclick="downloadSampleNote('دليل_القياسات_والجهد.txt', 'دليل القياسات والجهد البدني - أكاديمية الأستاذ\nيشمل: الإحماء، شدة الحمل، والتقويم التكويني.')">تحميل دليل القياسات</button>
+            </div>
+
+            <div class="course-card">
+              <h3>3. التقويم البيداغوجي والديداكتيك</h3>
+              <p>شبكات ملاحظة الأداء الحركي ومعايير التنقيط الموضوعية في مختلف الأطوار التعليمية.</p>
+              <button type="button" class="btn-outline" onclick="downloadSampleNote('شبكة_التقويم_الحركي.txt', 'شبكة التقويم الحركي - أكاديمية الأستاذ\nالمعايير: الدقة الحركية، التوافق، والانضباط الجماعي.')">تحميل شبكة التقويم</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="sec-assistant" class="section-view">
+        <div class="card">
+          <h2>المساعد الذكي للأستاذ</h2>
+          <p style="color: var(--muted); margin-bottom: 12px;">اطرح سؤالًا بيداغوجيًا أو تدريبيًا للحصول على إجابة منظمة.</p>
+          <div class="form-group">
+            <textarea id="assistant-prompt" rows="3" placeholder="مثال: اقترح تمارين إحماء مناسبة لحصة كرة السلة..."></textarea>
+          </div>
+          <button type="button" class="btn-primary" style="max-width: 220px;" onclick="askAssistant()">إرسال إلى المساعد</button>
+          <div class="output-box" id="assistant-output">سيظهر رد المساعد هنا.</div>
+        </div>
+      </section>
+
+      <section id="sec-evaluation" class="section-view">
+        <div class="card">
+          <h2>التقويم والنقاط</h2>
+          <p style="color: var(--muted);">متابعة تقييم التلاميذ وتوزيع العلامات حسب الكفاءات المستهدفة.</p>
+          <div class="output-box">• التقويم التشخيصي: تحديد المستوى الأولي للفوج.
+• التقويم التكويني: مرافقة التطور أثناء الحصص.
+• التقويم التحصيلي: قياس مدى بلوغ الكفاءة الختامية.</div>
+        </div>
+      </section>
+
+      <section id="sec-video" class="section-view">
+        <div class="card">
+          <h2>تحليل الفيديو الرياضي والبيداغوجي</h2>
+          <p style="color: var(--muted); margin-bottom: 16px;">اختر ملف فيديو وحدد محور التحليل لإخراج ملاحظات منظمة للحصة أو المتعلم.</p>
+
+          <div class="grid-3">
+            <div class="form-group">
+              <label for="video-file">ملف الفيديو</label>
+              <input type="file" id="video-file" accept="video/*" onchange="previewVideoFile(event)" />
+            </div>
+            <div class="form-group">
+              <label for="video-focus">محور التحليل</label>
+              <select id="video-focus">
+                <option value="الأداء الفني والحركي">الأداء الفني والحركي</option>
+                <option value="التمركز والتنظيم التكتيكي">التمركز والتنظيم التكتيكي</option>
+                <option value="إدارة الحصة والزمن">إدارة الحصة والزمن</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="video-notes">ملاحظة سريعة</label>
+              <input type="text" id="video-notes" placeholder="مثال: مراقبة وضعية الجسم أثناء التمرير" />
+            </div>
+          </div>
+
+          <video id="video-player" controls style="display: none; width: 100%; max-height: 320px; border-radius: 10px; margin-bottom: 14px; background: #000;"></video>
+
+          <button type="button" class="btn-primary" style="max-width: 240px;" onclick="analyzePlatformVideo()">بدء تحليل الفيديو</button>
+          <div class="output-box" id="video-output">اختر فيديو ثم اضغط على «بدء تحليل الفيديو» لعرض التقرير هنا.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="profile-modal">
+    <div class="modal-card">
+      <h3 style="color: var(--primary); margin-bottom: 14px;">ملف الأستاذ</h3>
+      <p style="margin-bottom: 8px;"><strong>الاسم:</strong> <span id="profile-name">—</span></p>
+      <p style="margin-bottom: 16px;"><strong>البريد الإلكتروني:</strong> <span id="profile-email">—</span></p>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button type="button" class="btn-primary" style="flex: 1;" onclick="downloadSampleNote('بطاقة_الأستاذ.txt', 'بطاقة الأستاذ - منصة حِصّتي')">تحميل ملف الأستاذ</button>
+        <button type="button" class="btn-outline" onclick="closeProfileModal()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let authMode = "login";
+
+    function switchAuthTab(mode) {
+      authMode = mode;
+      const statusEl = document.getElementById("auth-status");
+      statusEl.textContent = "";
+      statusEl.className = "status-msg";
+
+      document.getElementById("tab-login").classList.toggle("active", mode === "login");
+      document.getElementById("tab-register").classList.toggle("active", mode === "register");
+      document.getElementById("name-group").style.display = mode === "register" ? "block" : "none";
+      document.getElementById("auth-submit-btn").textContent =
+        mode === "login" ? "تسجيل الدخول" : "إرسال طلب إنشاء الحساب";
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      const statusEl = document.getElementById("auth-status");
+      statusEl.textContent = "";
+      statusEl.className = "status-msg";
+
+      const name = document.getElementById("auth-name").value.trim();
+      const email = document.getElementById("auth-email").value.trim();
+      const password = document.getElementById("auth-password").value;
+
+      const endpoint = authMode === "login" ? "/api/login" : "/api/register";
+      const payload = authMode === "login"
+        ? { email, password }
+        : { name: name || "أستاذ", email, password };
+
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (!res.ok && res.status !== 202) {
+          statusEl.textContent = data.detail || "تعذر إتمام العملية.";
+          statusEl.classList.add("error");
+          return;
+        }
+
+        if (authMode === "register" || data.status === "pending_approval" || res.status === 202) {
+          statusEl.textContent =
+            data.message || data.detail ||
+            "تم إرسال طلب إنشاء الحساب؛ سيصلك رابط الموافقة على البريد الإلكتروني لتفعيل الحساب.";
+          statusEl.classList.add("info");
+          return;
+        }
+
+        localStorage.setItem("hissati_teacher", JSON.stringify({
+          name: data.name || name || "أستاذ",
+          email: data.email || email
+        }));
+        showApp();
+      } catch (err) {
+        statusEl.textContent = "تعذر الاتصال بالخادم، حاول مرة أخرى.";
+        statusEl.classList.add("error");
+      }
+    }
+
+    function showApp() {
+      const saved = JSON.parse(localStorage.getItem("hissati_teacher") || "null");
+      if (!saved) return;
+      document.getElementById("profile-name").textContent = saved.name;
+      document.getElementById("profile-email").textContent = saved.email;
+      document.getElementById("auth-gate").style.display = "none";
+      document.getElementById("app-shell").style.display = "block";
+    }
+
+    function logoutTeacher() {
+      localStorage.removeItem("hissati_teacher");
+      document.getElementById("app-shell").style.display = "none";
+      document.getElementById("auth-gate").style.display = "flex";
+    }
+
+    function openSection(sectionId, btn) {
+      document.querySelectorAll(".section-view").forEach(sec => sec.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("sec-" + sectionId).classList.add("active");
+      if (btn) btn.classList.add("active");
+    }
+
+    function generateLessonPlan() {
+      const level = document.getElementById("plan-level").value;
+      const activity = document.getElementById("plan-activity").value.trim() || "حصة تربوية";
+      const duration = document.getElementById("plan-duration").value.trim() || "60 دقيقة";
+      const teacher = JSON.parse(localStorage.getItem("hissati_teacher") || "{}").name || "الأستاذ";
+
+      document.getElementById("lesson-output").textContent =
+        `الأستاذ: ${teacher}\nالطور: ${level}\nالنشاط: ${activity}\nالمدة: ${duration}\n\n` +
+        `1. المرحلة التحضيرية (10-15 د): نداء، مراقبة الحضور، وإحماء عام وخاص.\n` +
+        `2. المرحلة التعلمية (30-35 د): تطبيق الوضعية التعليمية وتصحيح الأخطاء تدريجيًا.\n` +
+        `3. المرحلة الختامية (5-10 د): تهدئة، استرجاع التنفس، وحوصلة وتقويم.`;
+    }
+
+    function askAssistant() {
+      const q = document.getElementById("assistant-prompt").value.trim();
+      if (!q) {
+        document.getElementById("assistant-output").textContent = "يرجى كتابة سؤال أولاً.";
+        return;
+      }
+      document.getElementById("assistant-output").textContent =
+        `بخصوص سؤالك: "${q}"\n` +
+        `• ابدأ بإحماء متدرج يراعي الفروق الفردية.\n` +
+        `• قسّم التمرين إلى مراحل بسيطة ثم ارفع الشدة تدريجيًا.\n` +
+        `• اختتم بحركات إطالة وتهدئة لمدة 5 دقائق.`;
+    }
+
+    function previewVideoFile(event) {
+      const file = event.target.files && event.target.files[0];
+      const player = document.getElementById("video-player");
+      if (!file || !player) return;
+      player.src = URL.createObjectURL(file);
+      player.style.display = "block";
+    }
+
+    function analyzePlatformVideo() {
+      const fileInput = document.getElementById("video-file");
+      const fileName = (fileInput && fileInput.files && fileInput.files[0]) ? fileInput.files[0].name : "مقطع محدد";
+      const focus = document.getElementById("video-focus").value;
+      const notes = document.getElementById("video-notes").value.trim();
+
+      document.getElementById("video-output").textContent =
+        `المقطع: ${fileName}\n` +
+        `محور التحليل: ${focus}\n` +
+        (notes ? `ملاحظة الأستاذ: ${notes}\n\n` : "\n") +
+        `• رصد نقاط القوة: استمرارية الحركة وترابط المراحل الأساسية.\n` +
+        `• نقاط التحسين: ضبط التوازن، تحسين التوقيت، وتصحيح الأخطاء المتكررة تدريجيًا.\n` +
+        `• توصية بيداغوجية: إيقاف المقطع عند اللقطات المفتاحية لمناقشتها مع المتعلمين.`;
+    }
+
+    function openProfileModal() {
+      document.getElementById("profile-modal").classList.add("open");
+    }
+
+    function closeProfileModal() {
+      document.getElementById("profile-modal").classList.remove("open");
+    }
+
+    function downloadSampleNote(filename, content) {
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      if (localStorage.getItem("hissati_teacher")) {
+        showApp();
+      }
+    });
+  </script>
+</body>
+</html>

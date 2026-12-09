@@ -1,234 +1,229 @@
-const translations = {
-  ar: {
-    app_title: "رفيق الأستاذ الرياضي",
-    nav_main: "القائمة الرئيسية",
-    nav_dashboard: "لوحة التحكم الرئيسية",
-    nav_assistant: "المساعد الذكي (AI)",
-    nav_lessons: "تخطيط الدروس",
-    nav_academy: "أكاديمية الأستاذ",
-    nav_video: "مختبر تحليل الفيديو",
-    nav_eval: "التقييم والمتابعة",
-    server_status: "الخادم المحلي نشط (Offline Ready)",
-    edu_level: "الطور المتوسط • التربية البدنية والرياضية",
-    quick_ask: "+ استشارة ذكية",
-    hero_title: "مرحبًا بك في رفيق الأستاذ الرياضي",
-    hero_desc: "منصتك الذكية المتكاملة لإعداد البطاقات التقنية للحصص، تطوير الكفاءات البيداغوجية، وتحليل الأداء الحركي للمتعلمين بدقة علمية وخصوصية تامة.",
-    hero_cta: "إعداد بطاقة حصة جديدة",
-    stat_lessons: "بطاقات تقنية مُعدة",
-    stat_modules: "وحدات تدريبية في الأكاديمية",
-    stat_modes: "وضعا تحليل الفيديو (أستاذ / متعلم)",
-    stat_privacy: "حماية هوية المتعلمين بمعرفات مشفرة",
-    card_ai_title: "المساعد الذكي الحواري",
-    card_ai_desc: "محادثة ثنائية اللغة (عربية / فرنسية) لحل المشكلات التعليمية وتنظيم مهام الأستاذ اليومية.",
-    card_lesson_title: "تخطيط الدروس والحصص",
-    card_lesson_desc: "توليد بطاقات تقنية متكاملة تشمل الأهداف الإجرائية، الإحماء، الجزء الرئيسي، والعودة إلى الهدوء.",
-    card_acad_title: "أكاديمية الأستاذ",
-    card_acad_desc: "دروس نظرية وتطبيقية في علوم الرياضة، مراحل تعلم المهارات الحركية، وتمارين تصحيحية.",
-    card_video_title: "مختبر تحليل الفيديو",
-    card_video_desc: "تحليل احتمالي للأداء الحركي للمتعلم وتقييم التنظيم البيداغوجي للأستاذ مع احترام الخصوصية.",
-    card_eval_title: "التقييم والمتابعة",
-    card_eval_desc: "متابعة التطور الحركي للمتعلمين عبر معرفات غير كاشفة للهوية ورسوم بيانية للمقارنة.",
-    open_module: "فتح القسم",
-    ai_panel_desc: "متصل بنموذج Qwen المحلي (يعمل دون إنترنت وبخصوصية تامة للإجابة عن استفساراتك البيداغوجية في التربية البدنية).",
-    ai_welcome: "مرحبًا أستاذ! أنا رفيقك الذكي في التربية البدنية والرياضية. كيف يمكنني مساعدتك اليوم؟",
-    send_btn: "إرسال",
-    chat_placeholder: "اكتب سؤالك هنا بالعربية أو الفرنسية...",
-    chat_thinking: "جاري تحليل سؤالك وصياغة الإجابة البيداغوجية محليًا...",
-    chat_conn_error: "تعذر الاتصال بالخادم المحلي. تأكد من تشغيل الخادم في الطرفية.",
-    lessons_panel_desc: "إعداد البطاقات التقنية لحصص التربية البدنية في الطور المتوسط (سيتم تفعيل التوليد والحفظ في المرحلة الخامسة).",
-    academy_panel_desc: "مكتبة علوم الرياضة، تحليل المهارات الحركية، واختبارات التقييم الذاتي (سيتم بناؤها في المرحلة السادسة).",
-    video_panel_desc: "تحليل أداء الأستاذ وتحليل الأداء الحركي للمتعلم باستخدام MediaPipe (سيتم تطويره في المرحلة السابعة).",
-    eval_panel_desc: "سجلات المتعلمين بمعرفات غير كاشفة للهوية ومقارنة النتائج عبر المحاولات (سيتم بناؤها في المرحلة الثامنة).",
-    lang_btn: "🌐 Français"
-  },
-  fr: {
-    app_title: "Compagnon du Professeur EPS",
-    nav_main: "Menu Principal",
-    nav_dashboard: "Tableau de bord",
-    nav_assistant: "Assistant Intelligent (IA)",
-    nav_lessons: "Planification des Cours",
-    nav_academy: "Académie de l'Enseignant",
-    nav_video: "Laboratoire d'Analyse Vidéo",
-    nav_eval: "Évaluation et Suivi",
-    server_status: "Serveur local actif (Hors-ligne)",
-    edu_level: "Cycle Moyen • Éducation Physique et Sportive",
-    quick_ask: "+ Conseil IA",
-    hero_title: "Bienvenue sur le Compagnon du Professeur EPS",
-    hero_desc: "Votre plateforme intelligente intégrée pour préparer les fiches techniques, développer vos compétences pédagogiques et analyser la motricité des élèves en toute confidentialité.",
-    hero_cta: "Nouvelle fiche technique",
-    stat_lessons: "Fiches techniques créées",
-    stat_modules: "Modules dans l'académie",
-    stat_modes: "Modes d'analyse vidéo (Prof / Élève)",
-    stat_privacy: "Protection des données (Identifiants anonymes)",
-    card_ai_title: "Assistant Conversationnel IA",
-    card_ai_desc: "Discussion bilingue (Arabe / Français) pour résoudre les problèmes pédagogiques et organiser vos tâches.",
-    card_lesson_title: "Planification des Séances",
-    card_lesson_desc: "Génération de fiches techniques complètes : objectifs opérationnels, échauffement, partie principale et retour au calme.",
-    card_acad_title: "Académie de l'Enseignant",
-    card_acad_desc: "Cours théoriques et pratiques en sciences du sport, apprentissage moteur et exercices correctifs.",
-    card_video_title: "Laboratoire d'Analyse Vidéo",
-    card_video_desc: "Analyse probabiliste du geste moteur de l'élève et évaluation pédagogique de l'enseignant.",
-    card_eval_title: "Évaluation et Suivi",
-    card_eval_desc: "Suivi de la progression motrice des élèves via des identifiants anonymes et graphiques comparatifs.",
-    open_module: "Ouvrir le module",
-    ai_panel_desc: "Connecté au modèle local Qwen (fonctionne 100% hors-ligne pour répondre à vos questions pédagogiques en EPS).",
-    ai_welcome: "Bonjour Professeur ! Je suis votre assistant intelligent en EPS. Comment puis-je vous aider aujourd'hui ?",
-    send_btn: "Envoyer",
-    chat_placeholder: "Écrivez votre question en français ou en arabe...",
-    chat_thinking: "Analyse pédagogique en cours via le modèle local Qwen...",
-    chat_conn_error: "Impossible de joindre le serveur local. Vérifiez que le serveur est actif.",
-    lessons_panel_desc: "Préparation des fiches techniques d'EPS pour le cycle moyen (génération et sauvegarde activées à l'étape 5).",
-    academy_panel_desc: "Bibliothèque des sciences du sport, analyse des habiletés motrices et auto-évaluation (étape 6).",
-    video_panel_desc: "Analyse de l'enseignant et de la motricité de l'élève avec MediaPipe (étape 7).",
-    eval_panel_desc: "Dossiers anonymisés des élèves et comparaison des performances (étape 8).",
-    lang_btn: "🌐 العربية"
-  }
-};
+// التحقق من حالة الدخول فور فتح الموقع (منع ظهور أي اسم للزائر)
+function checkVisitorAuthGate() {
+  const token = localStorage.getItem("hissati_token");
+  const teacherName = localStorage.getItem("hissati_user_name");
+  const teacherEmail = localStorage.getItem("hissati_user_email");
 
-const sectionTitleKeys = {
-  dashboard: "nav_dashboard",
-  assistant: "nav_assistant",
-  lessons: "nav_lessons",
-  academy: "nav_academy",
-  "video-lab": "nav_video",
-  evaluation: "nav_eval"
-};
+  const gate = document.getElementById("visitorAuthGate");
+  const app = document.getElementById("mainAppContainer");
 
-let currentLang = "ar";
-let activeSection = "dashboard";
-
-function switchView(targetId) {
-  if (!targetId) return;
-  activeSection = targetId;
-
-  document.querySelectorAll(".view-section").forEach((sec) => {
-    sec.classList.remove("active");
-  });
-
-  const targetSection = document.getElementById(`view-${targetId}`);
-  if (targetSection) {
-    targetSection.classList.add("active");
-  }
-
-  document.querySelectorAll(".nav-item").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.target === targetId);
-  });
-
-  const titleEl = document.getElementById("currentPageTitle");
-  const titleKey = sectionTitleKeys[targetId] || "nav_dashboard";
-  if (titleEl && translations[currentLang][titleKey]) {
-    titleEl.textContent = translations[currentLang][titleKey];
-  }
-
-  const sidebar = document.getElementById("sidebar");
-  if (sidebar) {
-    sidebar.classList.remove("open");
+  if (token && teacherName) {
+    gate.style.display = "none";
+    app.style.display = "block";
+    document.getElementById("profileTeacherName").textContent = teacherName;
+    document.getElementById("profileTeacherEmail").textContent = teacherEmail || "";
+  } else {
+    gate.style.display = "flex";
+    app.style.display = "none";
+    document.getElementById("profileTeacherName").textContent = "";
+    document.getElementById("profileTeacherEmail").textContent = "";
   }
 }
 
-function applyLanguage(lang) {
-  currentLang = lang;
-  const dict = translations[lang];
+// التبديل بين تبويب تسجيل الدخول وإنشاء حساب
+function switchAuthTab(mode) {
+  const isLogin = mode === "login";
+  document.getElementById("gateLoginForm").style.display = isLogin ? "block" : "none";
+  document.getElementById("gateRegisterForm").style.display = isLogin ? "none" : "block";
+  document.getElementById("tabLoginBtn").classList.toggle("active", isLogin);
+  document.getElementById("tabRegisterBtn").classList.toggle("active", !isLogin);
+  document.getElementById("gateAuthError").textContent = "";
+}
 
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+// تنفيذ تسجيل الدخول
+async function handleGateLogin(event) {
+  event.preventDefault();
+  const email = document.getElementById("gateLoginEmail").value.trim();
+  const password = document.getElementById("gateLoginPass").value;
+  const errEl = document.getElementById("gateAuthError");
+  errEl.textContent = "";
 
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
-    const key = el.getAttribute("data-i18n");
-    if (dict[key]) {
-      el.textContent = dict[key];
+  try {
+    const res = await fetch("/api/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password })
+    });
+    const data = await res.json();
+
+    if (!res.ok) {
+      errEl.textContent = data.detail || "بيانات الدخول غير صحيحة.";
+      return;
     }
-  });
 
-  const titleEl = document.getElementById("currentPageTitle");
-  const titleKey = sectionTitleKeys[activeSection] || "nav_dashboard";
-  if (titleEl && dict[titleKey]) {
-    titleEl.textContent = dict[titleKey];
-  }
-
-  const langBtn = document.getElementById("langSwitchBtn");
-  if (langBtn) {
-    langBtn.textContent = dict.lang_btn;
-  }
-
-  const chatInput = document.getElementById("chatInput");
-  if (chatInput) {
-    chatInput.placeholder = dict.chat_placeholder;
+    localStorage.setItem("hissati_token", data.token || "logged_in");
+    localStorage.setItem("hissati_user_name", data.name || data.full_name || "أستاذ التربية البدنية");
+    localStorage.setItem("hissati_user_email", email);
+    checkVisitorAuthGate();
+  } catch (err) {
+    errEl.textContent = "تعذر الاتصال بالخادم، حاول مجدداً.";
   }
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll(".nav-item").forEach((btn) => {
-    btn.addEventListener("click", () => switchView(btn.dataset.target));
-  });
+// تنفيذ إنشاء حساب جديد
+async function handleGateRegister(event) {
+  event.preventDefault();
+  const name = document.getElementById("gateRegName").value.trim();
+  const email = document.getElementById("gateRegEmail").value.trim();
+  const password = document.getElementById("gateRegPass").value;
+  const errEl = document.getElementById("gateAuthError");
+  errEl.textContent = "";
 
-  document.querySelectorAll("[data-jump]").forEach((btn) => {
-    btn.addEventListener("click", () => switchView(btn.dataset.jump));
-  });
-
-  const langBtn = document.getElementById("langSwitchBtn");
-  if (langBtn) {
-    langBtn.addEventListener("click", () => {
-      applyLanguage(currentLang === "ar" ? "fr" : "ar");
+  try {
+    const res = await fetch("/api/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, full_name: name, email, password })
     });
-  }
+    const data = await res.json();
 
-  const menuToggle = document.getElementById("menuToggle");
-  const sidebar = document.getElementById("sidebar");
-  if (menuToggle && sidebar) {
-    menuToggle.addEventListener("click", () => {
-      sidebar.classList.toggle("open");
-    });
-  }
-
-  const sendChatBtn = document.getElementById("sendChatBtn");
-  const chatInput = document.getElementById("chatInput");
-  const chatMessages = document.getElementById("chatMessages");
-
-  async function handleChatSend() {
-    if (!chatInput || !chatMessages) return;
-    const text = chatInput.value.trim();
-    if (!text) return;
-
-    const userBubble = document.createElement("div");
-    userBubble.className = "chat-bubble user";
-    userBubble.style.whiteSpace = "pre-wrap";
-    userBubble.textContent = text;
-    chatMessages.appendChild(userBubble);
-    chatInput.value = "";
-
-    const aiBubble = document.createElement("div");
-    aiBubble.className = "chat-bubble ai";
-    aiBubble.style.whiteSpace = "pre-wrap";
-    aiBubble.textContent = translations[currentLang].chat_thinking;
-    chatMessages.appendChild(aiBubble);
-    chatMessages.scrollTop = chatMessages.scrollHeight;
-
-    chatInput.disabled = true;
-    if (sendChatBtn) sendChatBtn.disabled = true;
-
-    try {
-      const response = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text, lang: currentLang })
-      });
-      const data = await response.json();
-      aiBubble.textContent = data.reply || translations[currentLang].chat_conn_error;
-    } catch (err) {
-      aiBubble.textContent = translations[currentLang].chat_conn_error;
-    } finally {
-      chatInput.disabled = false;
-      if (sendChatBtn) sendChatBtn.disabled = false;
-      chatInput.focus();
-      chatMessages.scrollTop = chatMessages.scrollHeight;
+    if (!res.ok) {
+      errEl.textContent = data.detail || "تعذر إنشاء الحساب، ربما البريد مستخدم مسبقاً.";
+      return;
     }
+
+    localStorage.setItem("hissati_token", data.token || "logged_in");
+    localStorage.setItem("hissati_user_name", name);
+    localStorage.setItem("hissati_user_email", email);
+    checkVisitorAuthGate();
+  } catch (err) {
+    errEl.textContent = "تعذر الاتصال بالخادم، حاول مجدداً.";
+  }
+}
+
+// تسجيل الخروج النهائي والعودة لبوابة الزوار
+function logoutTeacher() {
+  localStorage.removeItem("hissati_token");
+  localStorage.removeItem("hissati_user_name");
+  localStorage.removeItem("hissati_user_email");
+  checkVisitorAuthGate();
+}
+
+// التنقل بين أقسام المنصة
+function openSection(sectionId, btnEl) {
+  document.querySelectorAll(".app-section").forEach(sec => sec.classList.remove("active"));
+  document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+  const target = document.getElementById(sectionId);
+  if (target) target.classList.add("active");
+  if (btnEl) btnEl.classList.add("active");
+}
+
+// توليد مذكرة بيداغوجية
+async function generateLessonPlan() {
+  const activity = document.getElementById("lessonActivity").value.trim();
+  const level = document.getElementById("lessonLevel").value.trim();
+  const mode = document.getElementById("lessonMode").value;
+  const out = document.getElementById("lessonOutput");
+  if (!activity) return;
+
+  out.textContent = "جاري توليد المذكرة...";
+  try {
+    const res = await fetch("/api/lesson", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${localStorage.getItem("hissati_token") || ""}`
+      },
+      body: JSON.stringify({ activity, level, mode })
+    });
+    const data = await res.json();
+    out.textContent = data.content || data.result || "تم التوليد.";
+  } catch {
+    out.textContent = "حدث خطأ أثناء الاتصال بالذكاء الاصطناعي.";
+  }
+}
+
+// المساعد الذكي
+async function askAssistant() {
+  const prompt = document.getElementById("aiPromptInput").value.trim();
+  const out = document.getElementById("aiResponseOutput");
+  if (!prompt) return;
+
+  out.textContent = "جاري التفكير...";
+  try {
+    const res = await fetch("/api/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${localStorage.getItem("hissati_token") || ""}`
+      },
+      body: JSON.stringify({ message: prompt })
+    });
+    const data = await res.json();
+    out.textContent = data.reply || data.response || "لا يوجد رد.";
+  } catch {
+    out.textContent = "حدث خطأ أثناء الاتصال بالخادم.";
+  }
+}
+
+// إضافة نقطة تلميذ وحساب المعدل
+function addStudentGrade() {
+  const name = document.getElementById("studentName").value.trim();
+  const c = parseFloat(document.getElementById("gradeContinuous").value) || 0;
+  const t = parseFloat(document.getElementById("gradeTest").value) || 0;
+  const e = parseFloat(document.getElementById("gradeExam").value) || 0;
+  if (!name) return;
+
+  const avg = ((c + t + e * 2) / 4).toFixed(2);
+  const note = avg >= 16 ? "ممتاز" : avg >= 14 ? "جيد جداً" : avg >= 12 ? "جيد" : avg >= 10 ? "متوسط" : "يحتاج دعماً";
+
+  const tbody = document.getElementById("gradesTableBody");
+  tbody.innerHTML += `<tr><td>${name}</td><td>${c}</td><td>${t}</td><td>${e}</td><td><b>${avg}</b></td><td>${note}</td></tr>`;
+  document.getElementById("studentName").value = "";
+}
+
+// مختبر الفيديو
+function loadVideoPreview(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const video = document.getElementById("analysisVideo");
+  video.src = URL.createObjectURL(file);
+  video.style.display = "block";
+}
+
+function setVideoSpeed(rate) {
+  const video = document.getElementById("analysisVideo");
+  if (video) video.playbackRate = rate;
+}
+
+// تحميل الإضافات البيداغوجية من ملف الأستاذ
+function downloadExtra(type) {
+  let content = "";
+  let filename = "document.doc";
+  let mime = "application/msword";
+
+  if (type === "lesson_template") {
+    filename = "نموذج_مذكرة_بيداغوجية_حصتي.doc";
+    content = `<html dir="rtl"><head><meta charset="utf-8"></head><body>
+      <h2 style="text-align:center;">مذكرة بيداغوجية - التربية البدنية والرياضية</h2>
+      <p><b>المؤسسة:</b> ...................... | <b>المستوى:</b> ......................</p>
+      <p><b>النشاط:</b> ...................... | <b>الهدف الإجرائي:</b> ......................</p>
+      <table border="1" style="width:100%; border-collapse:collapse;">
+        <tr><th>المراحل</th><th>الوضعيات التعليمية</th><th>التوجيهات والتنظيم</th><th>المدة</th></tr>
+        <tr><td>المرحلة التحضيرية</td><td>تسخين عام وخاص</td><td>تنظيم الفوج</td><td>15 د</td></tr>
+        <tr><td>المرحلة الرئيسية</td><td>موقف تعلمي + لعبة شبه رياضية</td><td>تصحيح الأخطاء</td><td>35 د</td></tr>
+        <tr><td>المرحلة الختامية</td><td>تهدئة وتقييم الحصة</td><td>مناقشة سريعة</td><td>10 د</td></tr>
+      </table></body></html>`;
+  } else if (type === "grading_sheet") {
+    filename = "شبكة_التقويم_حصتي.csv";
+    mime = "text/csv;charset=utf-8;";
+    content = "\uFEFFالرقم,اللقب والاسم,التقويم المستمر,الفرض,الامتحان,المعدل,الملاحظة\n1,تلميذ تجريبي,15,14,16,15.25,جيد جداً\n";
+  } else if (type === "safety_charter") {
+    filename = "ميثاق_القسم_والسلامة_حصتي.doc";
+    content = `<html dir="rtl"><head><meta charset="utf-8"></head><body>
+      <h2>ميثاق القسم وقواعد الأمن والسلامة في حصة التربية البدنية</h2>
+      <ul>
+        <li>ارتداء البذلة الرياضية والحذاء الرياضي المناسب إلزامي.</li>
+        <li>الالتزام بالتسخين الجيد قبل أي مجهود بدني لتفادي الإصابات.</li>
+        <li>احترام الزملاء، قواعد اللعب، والعتاد الرياضي للمؤسسة.</li>
+      </ul></body></html>`;
   }
 
-  if (sendChatBtn) sendChatBtn.addEventListener("click", handleChatSend);
-  if (chatInput) {
-    chatInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") handleChatSend();
-    });
-  }
-});
+  const blob = new Blob([content], { type: mime });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = filename;
+  link.click();
+}
+
+document.addEventListener("DOMContentLoaded", checkVisitorAuthGate);

@@ -347,3 +347,66 @@ async def create_saved_video_analysis(payload: dict = Body(...), x_auth_token: s
 async def remove_saved_video_analysis(analysis_id: int, x_auth_token: str = Header(default="")):
     user = current_teacher(x_auth_token)
     return delete_video_analysis_from_db(analysis_id, user["id"])
+    import os
+import sqlite3
+import hashlib
+import secrets
+from pydantic import BaseModel
+from fastapi import HTTPException
+
+# إعداد قاعدة بيانات حسابات الأساتذة
+os.makedirs("data", exist_ok=True)
+USERS_DB_PATH = "data/hissati_users.db"
+
+def init_users_db():
+    conn = sqlite3.connect(USERS_DB_PATH)
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            email TEXT UNIQUE NOT NULL,
+            password_hash TEXT NOT NULL
+        )
+    """)
+    conn.commit()
+    conn.close()
+
+init_users_db()
+
+class RegisterRequest(BaseModel):
+    name: str
+    email: str
+    password: str
+
+class LoginRequest(BaseModel):
+    email: str
+    password: str
+
+@app.post("/api/register")
+def register_teacher(req: RegisterRequest):
+    pw_hash = hashlib.sha256(req.password.encode()).hexdigest()
+    conn = sqlite3.connect(USERS_DB_PATH)
+    try:
+        conn.execute(
+            "INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)",
+            (req.name, req.email.lower(), pw_hash)
+        )
+        conn.commit()
+    except sqlite3.IntegrityError:
+        conn.close()
+        raise HTTPException(status_code=400, detail="هذا البريد الإلكتروني مسجل مسبقاً")
+    conn.close()
+    return {"token": secrets.token_hex(16), "name": req.name, "email": req.email.lower()}
+
+@app.post("/api/login")
+def login_teacher(req: LoginRequest):
+    pw_hash = hashlib.sha256(req.password.encode()).hexdigest()
+    conn = sqlite3.connect(USERS_DB_PATH)
+    row = conn.execute(
+        "SELECT name, email FROM users WHERE email = ? AND password_hash = ?",
+        (req.email.lower(), pw_hash)
+    ).fetchone()
+    conn.close()
+    if not row:
+        raise HTTPException(status_code=401, detail="البريد الإلكتروني أو كلمة المرور غير صحيحة")
+    return {"token": secrets.token_hex(16), "name": row[0], "email": row[1]}
